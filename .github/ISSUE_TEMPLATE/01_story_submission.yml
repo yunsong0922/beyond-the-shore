@@ -1,0 +1,45 @@
+name: "📝 匿名/实名投稿：我的「上岸之外」真实经历"
+description: "分享你考公/考编/考研落榜或止损后的真实落脚点、空窗期经历或踩过的坑，帮后来者少走弯路。"
+title: "[投稿] "
+labels: ["story-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你愿意把真实经历递给后来者。**请勿填写真实姓名、身份证号、手机号或可精确定位到个人的单位全称**。
+        如果你更希望完全私密投稿，也可以直接发邮件至 `yunsong0922@163.com`（承诺严格脱敏、绝不卖课）。
+  - type: input
+    id: background
+    attributes:
+      label: "1. 你的大致背景（已脱敏）"
+      description: "如：双非文科 / 脱产考公2年 / 三线城市"
+      placeholder: "双非本科 / 专业大类 / 备考类型与时长"
+    validations:
+      required: true
+  - type: textarea
+    id: turning_point
+    attributes:
+      label: "2. 决定止损或被迫转向的转折点"
+      description: "是什么让你停下继续脱产备考的？"
+    validations:
+      required: true
+  - type: textarea
+    id: path
+    attributes:
+      label: "3. 后来怎么找到第一份过渡工作或新落脚点的？"
+      description: "请尽量写清真实渠道、薪资区间、工作强度，以及这条路的隐性代价或你踩过的坑。"
+    validations:
+      required: true
+  - type: textarea
+    id: advice
+    attributes:
+      label: "4. 给 1 年前的自己或同路人一句最实在的话（选填）"
+  - type: dropdown
+    id: consent
+    attributes:
+      label: "5. 收录授权"
+      options:
+        - "允许整理脱敏后收录进《真实人物志》与静态工具站"
+        - "仅公开讨论，请勿收录进正文案例库"
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: "🧭 信息 Bridge 求助：我想了解某条出路的真实代价"
+description: "如果你正卡在十字路口，想了解某个具体方向（如空窗期求职、技师学院、编外岗、转行）的真实门槛与避坑点，在这里提问。"
+title: "[信息求助] "
+labels: ["bridge-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问请尽量具体并隐去个人隐私信息。我们与已走出来的同路人会基于真实信息与可核查案例给出带代价的参考，绝不推销课程。
+  - type: input
+    id: situation
+    attributes:
+      label: "1. 你目前的处境"
+      placeholder: "如：二战考研失利、空窗1年半、普通一本经管专业、在二线城市"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: "2. 你最想核实的 1–2 个具体问题"
+      placeholder: "如：零经验转做临床试验CRC或社区社工，真实面试门槛和日常强度是什么？"
+    validations:
+      required: true

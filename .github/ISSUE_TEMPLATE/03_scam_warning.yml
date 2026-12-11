@@ -1,0 +1,28 @@
+name: "🚨 防割韭菜线索：曝光真实考公/求职暗坑"
+description: "曝光保过协议班退费陷阱、付费内推骗局、高价伪副业陪跑课或白嫖初创公司，帮焦虑期的人守住钱包。"
+title: "[避坑线索] "
+labels: ["scam-warning"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请只陈述客观可核查的事实（合同条款、收费套路、维权经过），勿泄露个人隐私或发布未经证实的造谣内容。
+  - type: dropdown
+    id: category
+    attributes:
+      label: "暗坑类型"
+      options:
+        - "保过协议班 / 退费难"
+        - "付费内推 / 央国企直签 / 买编骗局"
+        - "高价副业 / 跨境陪跑课"
+        - "灰产 / 白嫖试用期公司"
+        - "其他"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "套路拆解与避坑提醒"
+      description: "对方怎么话术诱导？合同/收费有什么猫腻？如果已经掉坑怎么维权？"
+    validations:
+      required: true
