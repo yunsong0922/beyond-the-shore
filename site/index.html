@@ -206,10 +206,11 @@
   <nav>
     <div class="wrap nav-inner">
       <button class="nav-btn active" data-tab="selfcheck">① 6维度止损自测</button>
-      <button class="nav-btn" data-tab="cases">② 真实人物志 (<span id="case-count">9</span>组)</button>
+      <button class="nav-btn" data-tab="cases">② 真实人物志 (<span id="case-count">11</span>组)</button>
       <button class="nav-btn" data-tab="bridge">③ 带代价的出路地图</button>
       <button class="nav-btn" data-tab="resume">④ 空窗期话术 & 防坑雷达</button>
-      <button class="nav-btn" data-tab="submit">⑤ 匿名投稿与轻互助</button>
+      <button class="nav-btn" data-tab="forum">⑤ 同路人讨论区</button>
+      <button class="nav-btn" data-tab="submit">⑥ 匿名投稿与求助</button>
     </div>
   </nav>
 
@@ -298,7 +299,48 @@
       </div>
     </section>
 
-    <!-- Tab 5: 投稿与轻互助 -->
+    <!-- Tab 5: 同路人轻互助讨论区 -->
+    <section id="tab-forum">
+      <div class="section-head">
+        <h2>同路人轻互助讨论区（零广告 · 严禁卖课）</h2>
+        <p>这里直接连通开源社区讨论区，你可以围绕「二战止损」「空窗期求职」「国内转型」「国际化/出海出路」自由发帖、留言交流或互相补充真实信息。</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <div>
+            <strong>三种参与方式：</strong>
+            <span style="color:var(--muted);font-size:13.5px">① 下方直接留言互动（使用 GitHub 账号）；② 点击按钮发起独立主题帖；③ 不想露账号请切到「⑥ 匿名投稿与求助」发邮件。</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn" href="https://github.com/yunsong0922/beyond-the-shore/discussions/new/choose" target="_blank" rel="noopener">发起新讨论帖</a>
+            <a class="btn" style="background:#4b5563" href="https://github.com/yunsong0922/beyond-the-shore/discussions" target="_blank" rel="noopener">查看全部主题帖</a>
+          </div>
+        </div>
+        <div class="bridge-box" style="margin-bottom:16px">社区底线：严禁培训机构引流、付费内推广告、焦虑营销或人身攻击。欢迎讲真话、算真账、留真实经验。</div>
+        <div id="giscus-mount">
+          <script src="https://giscus.app/client.js"
+            data-repo="yunsong0922/beyond-the-shore"
+            data-repo-id="R_kgDOWPr4Yw"
+            data-category="General"
+            data-category-id="DIC_kwDOWPr4Y84DNOyR"
+            data-mapping="specific"
+            data-term="上岸之外·同路人轻互助留言板"
+            data-strict="0"
+            data-reactions-enabled="1"
+            data-emit-metadata="0"
+            data-input-position="top"
+            data-theme="light"
+            data-lang="zh-CN"
+            data-loading="lazy"
+            crossorigin="anonymous"
+            async>
+          </script>
+        </div>
+        <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">提示：如当前网络加载评论框较慢，可直接点击上方「查看全部主题帖」进入讨论区，或切到「⑥ 匿名投稿与求助」发送邮件至 <code>yunsong0922@163.com</code>。</p>
+      </div>
+    </section>
+
+    <!-- Tab 6: 投稿与轻互助 -->
     <section id="tab-submit">
       <div class="section-head">
         <h2>一手真实故事匿名投稿 & 轻互助连接</h2>
@@ -321,7 +363,7 @@
   </main>
 
   <footer>
-    <div class="wrap">上岸之外 · 开源公益文档与工具站 · 持续更新中（2026-12-11）· 投稿与联系：yunsong0922@163.com</div>
+    <div class="wrap">上岸之外 · 开源公益文档与工具站 · 持续更新中（2026-12-12）· 投稿与联系：yunsong0922@163.com</div>
   </footer>
 
   <script>
@@ -453,7 +495,9 @@
       { title: '3. 外贸 / 跨境供应链产业带一线', cost: '代价：初期低底薪+提成、可能倒时差/跑仓库、小微企业管理粗放', who: '有英语四六级/小语种或内容基础、愿意去义乌/深圳/宁波/广州/青岛/佛山打拼者（参考 CASE-09）。', step: '先拿工资进工贸一体企业做跟单/运营助理学 3–6 个月，绝不裸资创业、绝不先交几千元买「陪跑课」。' },
       { title: '4. 专业相关「一线苦活岗」跳板', cost: '代价：初期加班饱和、事务琐碎、底薪不高', who: '二战考研落榜、失去当年应届生身份的理工/医药/财会毕业生（参考 CASE-05）。', step: '立刻放弃死等校招，改投 CRC（临床试验协调员）、现场技术支持、代理记账内勤等对空窗期宽容的岗位，干半年拿硬项目经验。' },
       { title: '5. 考场周边角色迁移（教务/学管/行政）', cost: '代价：收入天花板有限、沟通情绪消耗大', who: '应试基础弱但细心耐操、需要立刻恢复现金流和正向反馈者（参考 CASE-01）。', step: '把过去备考的资料整理、时间规划、考试流程熟稔度写成岗位优势，投递教培学管、高校/企业行政内勤。' },
-      { title: '6. 特岗教师 / 三支一扶「曲线入编」', cost: '代价：偏远乡镇 3 年服务期 + 转正后可能追加 5–6 年锁定期、财政差异', who: '能接受长期扎根基层或明确只做 3 年跳板拿定向资格者（参考 CASE-02）。', step: '报名前去人民网「领导留言板」搜「目标县名 + 特岗/工资/社保」，核实有无欠薪与追加服务期条款。' }
+      { title: '6. 特岗教师 / 三支一扶「曲线入编」', cost: '代价：偏远乡镇 3 年服务期 + 转正后可能追加 5–6 年锁定期、财政差异', who: '能接受长期扎根基层或明确只做 3 年跳板拿定向资格者（参考 CASE-02）。', step: '报名前去人民网「领导留言板」搜「目标县名 + 特岗/工资/社保」，核实有无欠薪与追加服务期条款。' },
+      { title: '7. 🌍 中企出海驻外与海外业务岗（国际化路径）', cost: '代价：背井离乡、东南亚/中东/拉美/非洲生活与安全条件差异、回国再融入成本', who: '有基本英语/小语种或供应链/运营/工程背景、想跳出国内学历与空窗期内卷、用驻外补贴攒第一桶金者。', step: '优先去正规出海制造/新能源/消费电子/跨境企业官网查海外驻地校招与社招岗，坚决拒绝收高额「出海劳务中介费」的皮包公司。' },
+      { title: '8. 🌍 欧陆低学费公办硕士 / 德国双元制 / 澳新 WHV（国际化路径）', cost: '代价：6–12个月语言硬门槛、保证金/初期启动资金、海外体力或孤独适应期', who: '想跳出国内考研/考公独木桥、愿意用语言或技能换取新坐标系的普通家庭毕业生。', step: '直接查各国使馆/官方留学网（如 DAAD 德国学术交流中心、澳新移民局官网）核对真实门槛，绝不轻信十几万「海外保录套餐」。' }
     ];
     document.getElementById('bridge-grid').innerHTML = BRIDGES.map(b => `
       <div class="card">
