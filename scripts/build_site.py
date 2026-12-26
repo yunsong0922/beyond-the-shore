@@ -5,6 +5,7 @@
 """
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,9 +17,10 @@ TAG_RULES = [
     ("考研", ["考研", "二战", "申研"]),
     ("考编/特岗", ["考编", "特岗", "教编", "事业编"]),
     ("社工/编外", ["社工", "社区", "编外"]),
-    ("技能/技校", ["技校", "技师学院", "电气", "蓝领", "手艺"]),
+    ("技能/技校", ["技校", "技师学院", "电气", "蓝领", "手艺", "双元制"]),
     ("外贸/产业带", ["义乌", "外贸", "跨境", "供应链"]),
-    ("防坑/维权", ["保过", "协议班", "退费", "维权", "陷阱"]),
+    ("国际化/出海", ["德国", "双元制", "Ausbildung", "出海", "驻外", "欧陆", "工签", "WHV", "海外"]),
+    ("防坑/维权", ["保过", "协议班", "退费", "维权", "陷阱", "黑中介", "骗局"]),
 ]
 
 
@@ -36,7 +38,7 @@ def extract_field(text: str, field: str) -> str:
 
 
 def extract_urls(text: str) -> list[str]:
-    return list(dict.fromkeys(re.findall(r"https?://[^\s\)）>\"']+", text)))
+    return list(dict.fromkeys(re.findall(r"https?://[^\s\)）>\"'`]+", text)))
 
 
 def extract_bridge(text: str) -> str:
@@ -55,7 +57,6 @@ def parse_case(md_path: Path) -> dict:
     case_id = extract_field(raw, "案例编号").strip("`") or md_path.stem[:7].upper()
     theme = extract_field(raw, "核心主题")
     if not theme:
-        # 兜底取第一段非标题正文
         for ln in lines[1:]:
             s = ln.strip()
             if s and not s.startswith(("#", "-", ">")):
@@ -79,7 +80,10 @@ def main():
     for md in sorted(CASES_DIR.glob("case_*.md")):
         cases.append(parse_case(md))
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUT_FILE.write_text(json.dumps({"updatedAt": "2026-12-11", "count": len(cases), "cases": cases}, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_FILE.write_text(
+        json.dumps({"updatedAt": date.today().isoformat(), "count": len(cases), "cases": cases}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     print(f"Built {len(cases)} cases -> {OUT_FILE}")
 
 
