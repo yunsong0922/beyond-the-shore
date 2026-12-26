@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 从工作区 cases/ 目录解析真实案例元数据，生成 site/data/cases.json，
-供「上岸之外」开源静态 Web 工具站直接加载，实现 Markdown 案例库与前端页面自动同步。
-所有展示字段均生成结构化纯文本/HTML 友好数据，避免前端裸露 Markdown 符号。
+并自动同步更新 site/sitemap.xml 的 lastmod。
+所有展示字段均编译为干净、结构化的 HTML，杜绝前端裸露 Markdown 符号、编号重置、截断或表格变形。
 """
 import html
 import json
@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CASES_DIR = ROOT / "cases"
 OUT_FILE = ROOT / "site" / "data" / "cases.json"
+SITEMAP_FILE = ROOT / "site" / "sitemap.xml"
 
 TAG_RULES = [
     ("考公", ["考公", "公务员", "国考", "省考"]),
@@ -26,6 +27,8 @@ TAG_RULES = [
     ("防坑/维权", ["保过", "协议班", "退费", "维权", "陷阱", "黑中介", "骗局", "付费内推"]),
 ]
 
+TABLE_SEP_RE = re.compile(r"^\|?[\s:-]+\|[\s|:-]+$")
+
 
 def infer_tags(text: str) -> list[str]:
     tags = []
@@ -36,7 +39,7 @@ def infer_tags(text: str) -> list[str]:
 
 
 def strip_md_inline(text: str) -> str:
-    """移除常见行内 Markdown 符号，输出干净纯文本（保留可读标点）。"""
+    """移除行内 Markdown 符号，输出干净纯文本。"""
     s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", text)
     s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
     s = re.sub(r"__([^_]+)__", r"\1", s)
@@ -46,7 +49,7 @@ def strip_md_inline(text: str) -> str:
 
 
 def md_inline_to_html(text: str) -> str:
-    """把安全转义后的行内 Markdown（粗体、代码、链接、裸 URL）转为干净 HTML。"""
+    """把行内 Markdown（粗体、代码、链接、裸 URL）转为安全干净的 HTML。"""
     s = html.escape(text.strip())
     # [label](url)
     s = re.sub(
@@ -54,78 +57,172 @@ def md_inline_to_html(text: str) -> str:
         r'<a href="\2" target="_blank" rel="noopener">\1</a>',
         s,
     )
-    # `code`
-    s = re.sub(r"`([^`]+)`", lambda m: (
-        f'<a href="{m.group(1)}" target="_blank" rel="noopener">{m.group(1)}</a>'
-        if m.group(1).startswith(("http://", "https://"))
-        else f"<code>{m.group(1)}</code>"
-    ), s)
+    # `code` or `https://...`
+    def _code_repl(m):
+        val = m.group(1)
+        if val.startswith(("http://", "https://")):
+            return f'<a href="{val}" target="_blank" rel="noopener">{val}</a>'
+        return f"<code>{val}</code>"
+
+    s = re.sub(r"`([^`]+)`", _code_repl, s)
     # **bold**
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     # bare URLs not already inside href="..." or >...</a>
-    s = re.sub(
-        r'(?<!href=")(?<!">)(https?://[^\s<）\)]+)',
-        r'<a href="\1" target="_blank" rel="noopener">\1</a>',
-        s,
-    )
+    def _bare_url(m):
+        url = m.group(1)
+        trail = ""
+        while url and url[-1] in "。，、；：.,;:）)]":
+            trail = url[-1] + trail
+            url = url[:-1]
+        return f'<a href="{url}" target="_blank" rel="noopener">{url}</a>{trail}'
+
+    s = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<]+)', _bare_url, s)
     return s
 
 
+def _render_table(lines: list[str]) -> str:
+    rows = []
+    for ln in lines:
+        s = ln.strip()
+        if TABLE_SEP_RE.match(s):
+            continue
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        rows.append(cells)
+    if not rows:
+        return ""
+    head = rows[0]
+    body = rows[1:]
+    parts = ['<div class="md-table-wrap"><table class="md-table">']
+    parts.append("<thead><tr>" + "".join(f"<th>{md_inline_to_html(c)}</th>" for c in head) + "</tr></thead>")
+    if body:
+        parts.append("<tbody>")
+        for r in body:
+            # pad or trim to header length
+            padded = (r + [""] * len(head))[: len(head)]
+            parts.append("<tr>" + "".join(f"<td>{md_inline_to_html(c)}</td>" for c in padded) + "</tr>")
+        parts.append("</tbody>")
+    parts.append("</table></div>")
+    return "".join(parts)
+
+
 def md_block_to_html(md_text: str) -> str:
-    """将简单 Markdown 段落/列表/子标题转为结构化 HTML，彻底杜绝裸露 # / ** / --- / >。"""
-    out = []
+    """将 Markdown（标题、段落、表格、多级有序/无序列表、引用）转为结构化 HTML。"""
+    raw_lines = md_text.splitlines()
+    out: list[str] = []
+    i = 0
+    n = len(raw_lines)
+
     in_ul = False
     in_ol = False
+    ol_li_open = False
+    in_nested_ul = False
 
-    def close_lists():
-        nonlocal in_ul, in_ol
-        if in_ul:
+    def close_all_lists():
+        nonlocal in_ul, in_ol, ol_li_open, in_nested_ul
+        if in_nested_ul:
             out.append("</ul>")
-            in_ul = False
+            in_nested_ul = False
+        if ol_li_open:
+            out.append("</li>")
+            ol_li_open = False
         if in_ol:
             out.append("</ol>")
             in_ol = False
+        if in_ul:
+            out.append("</ul>")
+            in_ul = False
 
-    for raw_ln in md_text.splitlines():
+    while i < n:
+        raw_ln = raw_lines[i]
         ln = raw_ln.strip()
-        if not ln or ln == "---" or ln == "***":
-            close_lists()
+        indent = len(raw_ln) - len(raw_ln.lstrip(" \t"))
+
+        if not ln or ln in ("---", "***"):
+            close_all_lists()
+            i += 1
             continue
+
+        # Markdown table block
+        if ln.startswith("|") and "|" in ln[1:]:
+            close_all_lists()
+            tbl_lines = []
+            while i < n and raw_lines[i].strip().startswith("|"):
+                tbl_lines.append(raw_lines[i].strip())
+                i += 1
+            out.append(_render_table(tbl_lines))
+            continue
+
+        # Headings
         if ln.startswith("#"):
-            close_lists()
+            close_all_lists()
+            level = len(ln) - len(ln.lstrip("#"))
             heading = ln.lstrip("#").strip()
-            out.append(f'<div class="md-subhead">{md_inline_to_html(heading)}</div>')
+            cls = "md-h2" if level <= 2 else "md-subhead"
+            out.append(f'<div class="{cls}">{md_inline_to_html(heading)}</div>')
+            i += 1
             continue
+
+        # Blockquote
         if ln.startswith(">"):
-            close_lists()
+            close_all_lists()
             quote = ln.lstrip(">").strip()
             if quote:
                 out.append(f'<div class="md-quote">{md_inline_to_html(quote)}</div>')
+            i += 1
             continue
-        m_ul = re.match(r"^[-*•]\s+(.+)$", ln)
-        if m_ul:
-            if in_ol:
-                out.append("</ol>")
-                in_ol = False
-            if not in_ul:
-                out.append('<ul class="md-list">')
-                in_ul = True
-            out.append(f"<li>{md_inline_to_html(m_ul.group(1))}</li>")
-            continue
-        m_ol = re.match(r"^\d+[.、]\s+(.+)$", ln)
-        if m_ol:
+
+        # Ordered list item: `1. xxx`
+        m_ol = re.match(r"^(\d+)[.、]\s+(.+)$", ln)
+        if m_ol and indent < 2:
             if in_ul:
                 out.append("</ul>")
                 in_ul = False
+            if in_nested_ul:
+                out.append("</ul>")
+                in_nested_ul = False
+            if ol_li_open:
+                out.append("</li>")
+                ol_li_open = False
             if not in_ol:
                 out.append('<ol class="md-list">')
                 in_ol = True
-            out.append(f"<li>{md_inline_to_html(m_ol.group(1))}</li>")
+            out.append(f"<li>{md_inline_to_html(m_ol.group(2))}")
+            ol_li_open = True
+            i += 1
             continue
-        close_lists()
-        out.append(f'<p class="md-p">{md_inline_to_html(ln)}</p>')
 
-    close_lists()
+        # Unordered list item: `- xxx` or `   - xxx`
+        m_ul = re.match(r"^[-*•]\s+(.+)$", ln)
+        if m_ul:
+            if in_ol and ol_li_open and indent >= 2:
+                # Nested bullet under current <ol><li>, keeping numbering continuous!
+                if not in_nested_ul:
+                    out.append('<ul class="md-sublist">')
+                    in_nested_ul = True
+                out.append(f"<li>{md_inline_to_html(m_ul.group(1))}</li>")
+            else:
+                if in_nested_ul:
+                    out.append("</ul>")
+                    in_nested_ul = False
+                if ol_li_open:
+                    out.append("</li>")
+                    ol_li_open = False
+                if in_ol:
+                    out.append("</ol>")
+                    in_ol = False
+                if not in_ul:
+                    out.append('<ul class="md-list">')
+                    in_ul = True
+                out.append(f"<li>{md_inline_to_html(m_ul.group(1))}</li>")
+            i += 1
+            continue
+
+        # Regular paragraph
+        close_all_lists()
+        out.append(f'<p class="md-p">{md_inline_to_html(ln)}</p>')
+        i += 1
+
+    close_all_lists()
     return "\n".join(out)
 
 
@@ -141,48 +238,38 @@ def extract_urls(text: str) -> list[str]:
 
 
 def extract_bridge_md(text: str) -> str:
-    """精确提取案例的「信息 Bridge / 冷静提炼 / 防坑建议 / 下一步动作」主段落。"""
-    sections = re.split(r"(?m)^(?=##\s+)", text)
-    preferred = []
-    for sec in sections:
-        first_line = sec.splitlines()[0] if sec.splitlines() else ""
-        if any(k in first_line for k in ["信息 Bridge", "信息Bridge", "冷静提炼", "可复制", "防坑", "接下来一周", "7 天", "7天", "现实守则", "启示", "避坑"]):
-            preferred.append(sec)
-    target = "\n\n".join(preferred) if preferred else (sections[-1] if sections else text)
+    """精确提取案例的「信息 Bridge / 冷静提炼 / 行动清单」## 章节，完整保留，绝不误匹配文首 # 标题。"""
+    # 只在真正的 ## 章节标题处分割，忽略文首的 # 元数据块
+    h2_sections = [s for s in re.split(r"(?m)^(?=##\s+)", text) if s.startswith("## ")]
+    if not h2_sections:
+        return ""
 
-    lines = []
-    for ln in target.splitlines():
-        s = ln.strip()
-        if not s or s == "---":
+    # 优先精确匹配「信息 Bridge」章节，其次匹配「冷静提炼 / 可复制 / 防坑 / 行动清单」
+    bridge_secs = [
+        s for s in h2_sections
+        if any(k in s.splitlines()[0] for k in ["信息 Bridge", "信息Bridge"])
+    ]
+    if not bridge_secs:
+        bridge_secs = [
+            s for s in h2_sections
+            if any(k in s.splitlines()[0] for k in ["冷静提炼", "可复制", "防坑", "接下来一周", "7 天", "7天", "现实守则", "避坑"])
+        ]
+    target = bridge_secs[-1] if bridge_secs else h2_sections[-1]
+
+    # 去掉该章节顶部的 ## 标题行与尾部分隔线，保留完整内容（不再硬切 12 行导致半截话）
+    kept = []
+    for ln in target.splitlines()[1:]:
+        if ln.strip() in ("---", "***"):
             continue
-        if s.startswith("## "):
-            # Skip redundant top section heading, keep ### subheadings cleanly
-            continue
-        if s.startswith("### "):
-            lines.append(s)
-            continue
-        lines.append(s)
-        if len(lines) >= 12:
-            break
-    return "\n".join(lines)
+        kept.append(ln)
+    return "\n".join(kept).strip()
 
 
 def extract_full_body_html(text: str) -> str:
-    """去掉文首标题与元数据行，将全文主体渲染为干净 HTML，供弹窗/展开完整阅读。"""
+    """去掉文首标题与元数据行，将全文主体（含标准 HTML 表格）渲染为干净 HTML。"""
     parts = re.split(r"(?m)^---\s*$", text, maxsplit=1)
     body = parts[1].strip() if len(parts) > 1 else "\n".join(text.splitlines()[1:]).strip()
-    # Skip markdown tables into readable paragraphs/lists if present
-    cleaned_lines = []
-    for ln in body.splitlines():
-        s = ln.strip()
-        if re.match(r"^\|?[\s:-]+\|[\s|:-]+$", s):
-            continue
-        if s.startswith("|") and s.endswith("|"):
-            cells = [c.strip() for c in s.strip("|").split("|")]
-            cleaned_lines.append("- " + " ｜ ".join(cells))
-        else:
-            cleaned_lines.append(ln)
-    return md_block_to_html("\n".join(cleaned_lines))
+    return md_block_to_html(body)
 
 
 def parse_case(md_path: Path) -> dict:
@@ -215,16 +302,24 @@ def parse_case(md_path: Path) -> dict:
     }
 
 
+def update_sitemap(today_str: str):
+    if SITEMAP_FILE.exists():
+        content = SITEMAP_FILE.read_text(encoding="utf-8")
+        new_content = re.sub(r"<lastmod>[^<]+</lastmod>", f"<lastmod>{today_str}</lastmod>", content)
+        if new_content != content:
+            SITEMAP_FILE.write_text(new_content, encoding="utf-8")
+
+
 def main():
-    cases = []
-    for md in sorted(CASES_DIR.glob("case_*.md")):
-        cases.append(parse_case(md))
+    today_str = date.today().isoformat()
+    cases = [parse_case(md) for md in sorted(CASES_DIR.glob("case_*.md"))]
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(
-        json.dumps({"updatedAt": date.today().isoformat(), "count": len(cases), "cases": cases}, ensure_ascii=False, indent=2),
+        json.dumps({"updatedAt": today_str, "count": len(cases), "cases": cases}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print(f"Built {len(cases)} cases -> {OUT_FILE}")
+    update_sitemap(today_str)
+    print(f"Built {len(cases)} cases -> {OUT_FILE} (updatedAt={today_str})")
 
 
 if __name__ == "__main__":

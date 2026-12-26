@@ -138,11 +138,51 @@
       font-size: 14px;
     }
     .md-p { margin: 6px 0; }
+    .md-h2 {
+      font-weight: 700;
+      color: var(--accent);
+      margin: 16px 0 8px;
+      font-size: 16px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
     .md-subhead {
       font-weight: 700;
       color: var(--ink);
       margin: 12px 0 4px;
       font-size: 14.5px;
+    }
+    .md-sublist {
+      margin: 6px 0 4px;
+      padding-left: 18px;
+      list-style-type: disc;
+    }
+    .md-sublist li {
+      margin: 3px 0;
+      color: #374151;
+    }
+    .md-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .md-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    .md-table th, .md-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .md-table th {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
     }
     .md-quote {
       background: #f2f5f3;
@@ -425,15 +465,25 @@
   </footer>
 
   <script>
-    // Tab 切换
+    // Tab 切换（支持 URL #hash 直达）
+    function activateTab(tabName) {
+      const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      const targetSec = document.getElementById('tab-' + tabName);
+      if (!targetBtn || !targetSec) return;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+      targetBtn.classList.add('active');
+      targetSec.classList.add('active');
+    }
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        activateTab(btn.dataset.tab);
+        history.replaceState(null, '', '#' + btn.dataset.tab);
       });
     });
+    if (location.hash) {
+      activateTab(location.hash.slice(1));
+    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -455,7 +505,7 @@
     // 1. 加载案例库（默认首页）
     let allCases = [];
     let currentTag = '全部';
-    fetch('./data/cases.json?v=20261226', { cache: 'no-cache' }).then(r => r.json()).then(data => {
+    fetch('./data/cases.json?v=' + Date.now(), { cache: 'no-cache' }).then(r => r.json()).then(data => {
       allCases = data.cases || [];
       document.getElementById('case-count').textContent = allCases.length;
       if (data.updatedAt) {
@@ -497,11 +547,11 @@
               ${c.sources && c.sources.length ? '公开出处：' + c.sources.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">来源 ${i + 1} (${escapeHtml(shortDomain(u))})</a>`).join(' ｜ ') : ''}
             </div>
             <div class="case-actions">
-              <button class="btn-outline" type="button" data-toggle="case-body-${idx}">展开完整档案</button>
+              <button class="btn-outline" type="button" data-toggle="case-body-${escapeHtml(c.id)}">展开完整档案</button>
               ${c.githubUrl ? `<a class="btn-outline" href="${c.githubUrl}" target="_blank" rel="noopener">原文档</a>` : ''}
             </div>
           </div>
-          <div class="case-full-body" id="case-body-${idx}">${c.bodyHtml || ''}</div>
+          <div class="case-full-body" id="case-body-${escapeHtml(c.id)}">${c.bodyHtml || ''}</div>
         </div>
       `).join('');
 
