@@ -455,7 +455,7 @@
     // 1. 加载案例库（默认首页）
     let allCases = [];
     let currentTag = '全部';
-    fetch('./data/cases.json').then(r => r.json()).then(data => {
+    fetch('./data/cases.json?v=20261226', { cache: 'no-cache' }).then(r => r.json()).then(data => {
       allCases = data.cases || [];
       document.getElementById('case-count').textContent = allCases.length;
       if (data.updatedAt) {
