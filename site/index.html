@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>上岸之外 · 考公考研落榜止损自测器与真实出路档案馆</title>
-  <meta name="description" content="免费开源、绝不卖课的考公/考编/考研备考与落榜止损工具站：6维度二战vs止损冷静自测器、11+真实人物志案例、带代价的出路信息Bridge地图、空窗期简历面试应答生成器与防割韭菜避坑雷达。" />
-  <meta name="keywords" content="考公失败怎么办,考研落榜出路,脱产考公空窗期简历,二战还是止损,社区社工真实待遇,付费内推骗局,35岁考公止损,上岸之外" />
+  <title>上岸之外 · 真实人物志与带代价的出路档案馆</title>
+  <meta name="description" content="免费开源、绝不卖课的考公/考编/考研真实出路档案馆：15+组可核查普通人转型人物志、带代价的国内与国际化出路信息Bridge地图、空窗期面试应答参考、防割韭菜避坑红线与同路人轻互助讨论区。" />
+  <meta name="keywords" content="考公失败怎么办,考研落榜出路,脱产考公空窗期简历,社区社工真实待遇,付费内推骗局,德国双元制真实账本,中企出海驻外,赴日工签真相,本科生进制造业,上岸之外" />
   <link rel="canonical" href="https://yunsong0922.github.io/beyond-the-shore/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="上岸之外 · 真实出路档案馆与止损自测工具站" />
-  <meta property="og:description" content="给没上岸的普通人：6维度二战止损自测器、真实可核查转型案例、带代价出路地图、空窗期话术与防割韭菜红线（公益开源、不卖课）。" />
+  <meta property="og:title" content="上岸之外 · 真实人物志与带代价的出路档案馆" />
+  <meta property="og:description" content="给没上岸的普通人：可核查的真实转型人物志、带代价的国内与国际化出路地图、空窗期话术与防割韭菜红线（公益开源、不卖课）。" />
   <meta property="og:url" content="https://yunsong0922.github.io/beyond-the-shore/" />
   <style>
     :root {
@@ -32,7 +32,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.7;
     }
     header {
       background: linear-gradient(135deg, #20463b 0%, #2c5f4f 100%);
@@ -49,7 +49,7 @@
       margin-bottom: 12px;
     }
     h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: 0.5px; }
-    .subtitle { max-width: 720px; color: rgba(255,255,255,0.9); font-size: 15px; margin: 0 0 18px; }
+    .subtitle { max-width: 760px; color: rgba(255,255,255,0.92); font-size: 15px; margin: 0 0 18px; }
     .principles {
       display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
     }
@@ -94,34 +94,11 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 20px 22px;
       margin-bottom: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .q-row { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
-    .q-row:last-child { border-bottom: none; margin-bottom: 0; }
-    .q-title { font-weight: 600; margin-bottom: 8px; font-size: 15px; }
-    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
-    .opt-label {
-      display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      cursor: pointer;
-      background: #faf9f6;
-    }
-    .opt-label input { accent-color: var(--accent); }
-    .result-box {
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      margin-top: 16px;
-      border: 1px solid var(--border);
-    }
-    .res-green { background: var(--accent-soft); border-color: #b7d7cc; }
-    .res-yellow { background: var(--warn-soft); border-color: #f6d38b; }
-    .res-red { background: var(--danger-soft); border-color: #f5b5b5; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
     .tag-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .tag-chip {
       border: 1px solid var(--border);
@@ -130,9 +107,10 @@
       border-radius: 999px;
       font-size: 13px;
       cursor: pointer;
+      color: var(--ink);
     }
     .tag-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
     .case-tag {
       background: var(--accent-soft);
       color: var(--accent);
@@ -140,20 +118,99 @@
       padding: 2px 8px;
       border-radius: 6px;
     }
+    .case-theme {
+      margin: 8px 0 12px;
+      font-size: 14.5px;
+      color: #2d3748;
+    }
     .bridge-box {
       background: #f9f8f4;
       border-left: 3px solid var(--accent);
-      padding: 10px 14px;
+      padding: 12px 16px;
       margin-top: 10px;
-      font-size: 13.5px;
-      white-space: pre-line;
+      font-size: 14px;
+      border-radius: 0 10px 10px 0;
     }
+    .bridge-box-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .md-p { margin: 6px 0; }
+    .md-subhead {
+      font-weight: 700;
+      color: var(--ink);
+      margin: 12px 0 4px;
+      font-size: 14.5px;
+    }
+    .md-quote {
+      background: #f2f5f3;
+      border-left: 3px solid #94a89f;
+      padding: 6px 10px;
+      margin: 6px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      border-radius: 4px;
+    }
+    .md-list {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+    .md-list li {
+      margin: 4px 0;
+      word-break: break-word;
+    }
+    .md-list code, .bridge-box code, p code {
+      background: #eef1ef;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    .case-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .case-sources {
+      font-size: 12.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .case-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-outline {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .case-full-body {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: #fcfbf8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .case-full-body.open { display: block; }
     .cost-tag {
       display: inline-block;
       background: var(--warn-soft);
       color: var(--warn);
       font-size: 12px;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       margin-bottom: 6px;
     }
@@ -178,6 +235,14 @@
       background: #fff;
       margin-top: 6px;
     }
+    .group-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 12px;
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
+    }
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 0;
@@ -191,7 +256,7 @@
 <body>
   <header>
     <div class="wrap">
-      <div class="badge">开源公益项目 · 真实出路档案馆 & 信息 Bridge</div>
+      <div class="badge">开源公益项目 · 真实出路档案馆 &amp; 信息 Bridge</div>
       <h1>上岸之外</h1>
       <p class="subtitle">面向考公、考编、考研备考者及落榜者的冷静参考站。当一场考试注定有 98% 以上的人进不了门，落榜就不是个人污点，而是结构常态。这里不卖课、不灌鸡汤、不编逆袭爽文，只提供可核查的普通人样本、带代价的出路地图，和下周就能迈出的第一步。</p>
       <div class="principles">
@@ -205,53 +270,45 @@
 
   <nav>
     <div class="wrap nav-inner">
-      <button class="nav-btn active" data-tab="selfcheck">① 6维度止损自测</button>
-      <button class="nav-btn" data-tab="cases">② 真实人物志 (<span id="case-count">11</span>组)</button>
-      <button class="nav-btn" data-tab="bridge">③ 带代价的出路地图</button>
-      <button class="nav-btn" data-tab="resume">④ 空窗期话术 & 防坑雷达</button>
-      <button class="nav-btn" data-tab="forum">⑤ 同路人讨论区</button>
-      <button class="nav-btn" data-tab="submit">⑥ 匿名投稿与求助</button>
+      <button class="nav-btn active" data-tab="cases">① 真实人物志 (<span id="case-count">15</span>组)</button>
+      <button class="nav-btn" data-tab="bridge">② 带代价的出路地图</button>
+      <button class="nav-btn" data-tab="resume">③ 空窗期话术 &amp; 防坑雷达</button>
+      <button class="nav-btn" data-tab="forum">④ 同路人讨论区</button>
+      <button class="nav-btn" data-tab="submit">⑤ 匿名投稿与求助</button>
     </div>
   </nav>
 
   <main class="wrap">
-    <!-- Tab 1: 自测器 -->
-    <section id="tab-selfcheck" class="active">
-      <div class="section-head">
-        <h2>二战 / 继续考 vs 止损：6 维度冷静自测器</h2>
-        <p>不盲目劝考，也不盲目劝退。请按当下真实状态诚实勾选，系统仅在浏览器本地计算，不上传任何隐私数据。</p>
-      </div>
-      <div class="card" id="quiz-container"></div>
-      <div id="quiz-result"></div>
-    </section>
-
-    <!-- Tab 2: 案例库 -->
-    <section id="tab-cases">
+    <!-- Tab 1: 真实人物志（默认首页） -->
+    <section id="tab-cases" class="active">
       <div class="section-head">
         <h2>真实人物志档案馆（全部附公开可核查出处）</h2>
-        <p>专门记录普通人怎么从考场里安全落地。点击下方标签筛选与你处境相近的真实样本。</p>
+        <p>专门记录普通人怎么从考场里安全落地、算清真实账本与踩过的坑。点击标签筛选与你处境相近的真实样本，也可展开阅读完整档案。</p>
       </div>
       <div class="tag-bar" id="case-tags"></div>
       <div id="case-list"></div>
     </section>
 
-    <!-- Tab 3: 出路地图 -->
+    <!-- Tab 2: 带代价的出路地图 -->
     <section id="tab-bridge">
       <div class="section-head">
         <h2>带代价的出路信息 Bridge 地图</h2>
         <p>每条路都有真实门槛与隐性成本。先看清代价再做选择，永远比被焦虑推着瞎撞安全。</p>
       </div>
-      <div class="grid-2" id="bridge-grid"></div>
+      <div class="group-label">国内现实落脚路径</div>
+      <div class="grid-2" id="bridge-domestic"></div>
+      <div class="group-label">国际化与出海路径（先查官方政策，严防黑中介）</div>
+      <div class="grid-2" id="bridge-global"></div>
     </section>
 
-    <!-- Tab 4: 空窗期话术 & 防坑 -->
+    <!-- Tab 3: 空窗期话术 & 防坑雷达 -->
     <section id="tab-resume">
       <div class="section-head">
-        <h2>空窗期面试话术参考 & 防割韭菜避坑雷达</h2>
-        <p>承认脱产备考并不可耻，关键是用「复盘与止损视角」把主动权拿回自己手里。</p>
+        <h2>空窗期面试话术参考 &amp; 防割韭菜避坑雷达</h2>
+        <p>承认脱产备考并不可耻，关键是用「复盘与止损视角」把主动权拿回自己手里，同时先守住钱包。</p>
       </div>
       <div class="card">
-        <h3 style="margin-top:0">空窗期应答生成器（本地生成）</h3>
+        <h3 style="margin-top:0">空窗期应答参考生成器（纯本地生成）</h3>
         <div class="grid-2">
           <div>
             <label>脱产备考时长</label>
@@ -285,31 +342,32 @@
         <div style="margin-top:14px">
           <button class="btn" id="gen-script">生成务实应答参考</button>
         </div>
-        <div class="bridge-box" id="script-output" style="display:none;margin-top:14px"></div>
+        <div class="bridge-box" id="script-output" style="display:none;margin-top:14px;white-space:pre-line"></div>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0">防割韭菜四条红线（先守住钱包）</h3>
-        <ul>
-          <li><strong>「不过全退」高价保过协议班</strong>：真实例子（CASE-07）显示，头部机构亦频繁出现退费拖延甚至需起诉维权；若中途找到工作弃考或出勤率未达标，常被扣除一半以上费用。<strong>铁律：凡超 5,000 元、靠退费承诺诱导签贷/刷卡的班，一律不报。</strong></li>
-          <li><strong>「付费内推 / 央国企直签 / 关系买编」</strong>：凡声称交数万元包进国企或保拿编制的，99% 是骗局或将普通劳务派遣包装成正式编。</li>
-          <li><strong>急于求职时的灰产/白嫖初创公司</strong>：二战落榜急于上岗时最易踩坑（CASE-05）。入职前必查企查查/天眼查主营业务与参保人数，警惕零底薪、业务模糊、让你试用期白做整套方案的公司。</li>
-          <li><strong>高价「0基础副业/跨境陪跑课」</strong>：动辄 3,000–8,000 元的「配音/AI写作/跨境陪跑」本质赚的是焦虑者的学费。想转行业，先去实体公司拿工资学 3 个月，绝不先交学费。</li>
+        <h3 style="margin-top:0">防割韭菜五条红线（先守住钱包）</h3>
+        <ul class="md-list">
+          <li><strong>「不过全退」高价保过协议班（CASE-07）</strong>：头部机构亦频繁出现退费拖延甚至需起诉维权；中途找到工作弃考或出勤率未达标常被扣除大半费用。<strong>铁律：凡超 5,000 元、靠退费承诺诱导签贷/刷卡的班，一律不报。</strong></li>
+          <li><strong>「付费内推 / 央国企直签 / 关系买编」（CASE-10）</strong>：头部企业与五部门已多次明确声明正式与实习岗位绝不收费，凡声称交数万元包进大厂或央国企的，一律拒绝。</li>
+          <li><strong>「零门槛出国 / 德国双元制保录 / 赴日挂靠黑中介 / 境外高薪淘金」（CASE-12 / 13 / 14）</strong>：正规中企外派与日本正规猎头不向求职者收高额中介费或押金；凡诱导旅游签/免签入境“落地转工签”、或拿技人国签干保洁流水线的，一律远离并核验官方名录。</li>
+          <li><strong>「工厂高返费地推中介 &amp; 急于求职时的灰产/白嫖初创」（CASE-05 / 15）</strong>：进厂只走企业官方直招，入职中小企业前必查企查查/天眼查主营业务与参保人数，遇克扣工资留证直拨 12345 劳动监察。</li>
+          <li><strong>高价「0 基础副业 / 跨境陪跑课」</strong>：动辄 3,000–8,000 元的「配音/AI写作/跨境陪跑」本质赚的是焦虑者的学费。想转行业，先去实体公司拿工资学 3 个月，绝不先交学费。</li>
         </ul>
       </div>
     </section>
 
-    <!-- Tab 5: 同路人轻互助讨论区 -->
+    <!-- Tab 4: 同路人轻互助讨论区 -->
     <section id="tab-forum">
       <div class="section-head">
         <h2>同路人轻互助讨论区（零广告 · 严禁卖课）</h2>
-        <p>这里直接连通开源社区讨论区，你可以围绕「二战止损」「空窗期求职」「国内转型」「国际化/出海出路」自由发帖、留言交流或互相补充真实信息。</p>
+        <p>这里直接连通开源社区讨论区，你可以围绕「止损与重启」「空窗期求职」「国内转型」「国际化/出海出路」自由发帖、留言交流或互相补充真实信息。</p>
       </div>
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px">
           <div>
             <strong>三种参与方式：</strong>
-            <span style="color:var(--muted);font-size:13.5px">① 下方直接留言互动（使用 GitHub 账号）；② 点击按钮发起独立主题帖；③ 不想露账号请切到「⑥ 匿名投稿与求助」发邮件。</span>
+            <span style="color:var(--muted);font-size:13.5px">① 下方直接留言互动（使用 GitHub 账号）；② 点击按钮发起独立主题帖；③ 不想露账号请切到「⑤ 匿名投稿与求助」发邮件。</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="btn" href="https://github.com/yunsong0922/beyond-the-shore/discussions/new/choose" target="_blank" rel="noopener">发起新讨论帖</a>
@@ -336,14 +394,14 @@
             async>
           </script>
         </div>
-        <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">提示：如当前网络加载评论框较慢，可直接点击上方「查看全部主题帖」进入讨论区，或切到「⑥ 匿名投稿与求助」发送邮件至 <code>yunsong0922@163.com</code>。</p>
+        <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">提示：如当前网络加载评论框较慢，可直接点击上方「查看全部主题帖」进入讨论区，或切到「⑤ 匿名投稿与求助」发送邮件至 <code>yunsong0922@163.com</code>。</p>
       </div>
     </section>
 
-    <!-- Tab 6: 投稿与轻互助 -->
+    <!-- Tab 5: 匿名投稿与求助 -->
     <section id="tab-submit">
       <div class="section-head">
-        <h2>一手真实故事匿名投稿 & 轻互助连接</h2>
+        <h2>一手真实故事匿名投稿 &amp; 轻互助连接</h2>
         <p>如果你已经走出考场、愿意把真实经历和踩过的坑留给后来者；或正卡在十字路口需要某个具体方向的现实信息，欢迎来信。</p>
       </div>
       <div class="card">
@@ -363,7 +421,7 @@
   </main>
 
   <footer>
-    <div class="wrap">上岸之外 · 开源公益文档与工具站 · 持续更新中（2026-12-12）· 投稿与联系：yunsong0922@163.com</div>
+    <div class="wrap">上岸之外 · 开源公益文档与真实出路档案馆 · 最近更新：<span id="updated-at">2026-12-26</span> · 投稿与联系：yunsong0922@163.com</div>
   </footer>
 
   <script>
@@ -377,84 +435,32 @@
       });
     });
 
-    // 1. 6维度止损自测器
-    const QUESTIONS = [
-      { id: 'score', title: '1. 分数差距（最近一次实战或模考）', opts: [
-        { label: '已进面，或距进面线 ≤ 5 分', score: 0 },
-        { label: '距进面线 5–15 分，发挥波动较大', score: 1 },
-        { label: '连续两次距进面线 > 15 分，长期卡瓶颈', score: 2 }
-      ]},
-      { id: 'status', title: '2. 岗位竞争度与应届身份', opts: [
-        { label: '专业对口岗多，且仍为当年应届生或有定向条件', score: 0 },
-        { label: '已失当年应届身份，但专业仍可报限专业岗', score: 1 },
-        { label: '只能报「三不限」+ 热门省会/大城市', score: 2 }
-      ]},
-      { id: 'money', title: '3. 经济承受力', opts: [
-        { label: '积蓄或家庭支持可无压力覆盖 1 年以上', score: 0 },
-        { label: '需要缩衣节食，或已对父母产生明显愧疚感', score: 1 },
-        { label: '积蓄见底、需要借贷，或家庭因此关系紧张', score: 2 }
-      ]},
-      { id: 'health', title: '4. 心理与身体状态', opts: [
-        { label: '作息规律，能承受波动，保持正常社交', score: 0 },
-        { label: '经常失眠、情绪像心电图、屏蔽朋友圈', score: 1 },
-        { label: '出现躯体化（脱发/呕吐/抑郁倾向）或严重与社会脱节', score: 2 }
-      ]},
-      { id: 'gap', title: '5. 外部退路与简历空窗', opts: [
-        { label: '原专业/行业有承接力，脱产空窗 ≤ 1 年', score: 0 },
-        { label: '空窗 1–2 年，需降薪或从基层重进市场', score: 1 },
-        { label: '空窗 ≥ 2 年，几乎无市场实习或工作经历', score: 2 }
-      ]},
-      { id: 'motive', title: '6. 继续考的真实原因', opts: [
-        { label: '自己明确想要体制内生活节奏，有清晰提分计划', score: 0 },
-        { label: '半主动半焦虑，觉得不考也不知道干嘛', score: 1 },
-        { label: '主要为了逃避找工作、怕丢面子或父母强迫', score: 2 }
-      ]}
-    ];
-    const answers = {};
-    const qBox = document.getElementById('quiz-container');
-    QUESTIONS.forEach(q => {
-      const div = document.createElement('div');
-      div.className = 'q-row';
-      div.innerHTML = `<div class="q-title">${q.title}</div><div class="opts">${
-        q.opts.map((o, idx) => `<label class="opt-label"><input type="radio" name="${q.id}" value="${o.score}" />${o.label}</label>`).join('')
-      }</div>`;
-      div.querySelectorAll('input').forEach(inp => {
-        inp.addEventListener('change', () => { answers[q.id] = Number(inp.value); renderResult(); });
-      });
-      qBox.appendChild(div);
-    });
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-    function renderResult() {
-      const vals = Object.values(answers);
-      if (vals.length < QUESTIONS.length) return;
-      const reds = vals.filter(v => v === 2).length;
-      const sum = vals.reduce((a, b) => a + b, 0);
-      const out = document.getElementById('quiz-result');
-      if (reds >= 2 || sum >= 8) {
-        out.innerHTML = `<div class="result-box res-red">
-          <h3 style="margin-top:0">红灯提示：强烈建议立刻停止「全职脱产死磕」（亮起 ${reds} 盏红灯）</h3>
-          <p>继续一个人关在房间里脱产备考，沉没成本与身心损耗会远高于上岸收益。<strong>止损不是认输，而是先止血、把生活主动权拿回来。</strong></p>
-          <p><strong>接下来一周的第一步：</strong>① 立刻停掉任何高价辅导班续费；② 挑出 1–2 个能立刻恢复现金流的过渡方向（见「③ 出路地图」）；③ 改好一版「去自卑化」的简历，本周内先投出 20 份，哪怕只是为了重新和市场对话。</p>
-        </div>`;
-      } else if (reds === 1 || sum >= 4) {
-        out.innerHTML = `<div class="result-box res-yellow">
-          <h3 style="margin-top:0">黄灯提示：建议改为「边工作边考 / 设定严格止损线」（亮起 ${reds} 盏红灯）</h3>
-          <p>你仍有一定上岸基础，但继续全职脱产的风险已经偏高。建议先找一份双休、通勤短、不怎么加班的过渡工作（如本地行政、教务、社区岗等），用固定现金流稳住心态，再给自己设最后 1 次考试期限。</p>
-        </div>`;
-      } else {
-        out.innerHTML = `<div class="result-box res-green">
-          <h3 style="margin-top:0">绿灯状态：可理性规划下一轮冲刺（仍建议留好 B 计划）</h3>
-          <p>你目前的分数基础、经济和身心承受力都在安全区间内。建议把复习拆解到具体提分模块（少买焦虑课、多复盘真题），同时提前写好「如果本次未进面，出分后 7 天内启动什么替代方案」。</p>
-        </div>`;
+    function shortDomain(url) {
+      try {
+        const u = new URL(url);
+        return u.hostname.replace(/^www\./, '');
+      } catch {
+        return url;
       }
     }
 
-    // 2. 加载案例库
+    // 1. 加载案例库（默认首页）
     let allCases = [];
     let currentTag = '全部';
     fetch('./data/cases.json').then(r => r.json()).then(data => {
       allCases = data.cases || [];
       document.getElementById('case-count').textContent = allCases.length;
+      if (data.updatedAt) {
+        document.getElementById('updated-at').textContent = data.updatedAt;
+      }
       const tags = ['全部', ...new Set(allCases.flatMap(c => c.tags))];
       const tagBar = document.getElementById('case-tags');
       tags.forEach(t => {
@@ -477,38 +483,67 @@
     function renderCases() {
       const box = document.getElementById('case-list');
       const list = currentTag === '全部' ? allCases : allCases.filter(c => c.tags.includes(currentTag));
-      box.innerHTML = list.map(c => `
+      box.innerHTML = list.map((c, idx) => `
         <div class="card">
-          <h3 style="margin:0 0 6px">${c.title}</h3>
-          <div class="case-tags">${c.tags.map(t => `<span class="case-tag">${t}</span>`).join('')}</div>
-          <p style="margin:8px 0;font-size:14.5px">${c.theme}</p>
-          <div class="bridge-box"><strong>信息 Bridge 要点：</strong>\n${c.bridge}</div>
-          ${c.sources.length ? `<p style="margin:10px 0 0;font-size:12.5px;color:var(--muted)">公开出处：${c.sources.map(u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).join(' ｜ ')}</p>` : ''}
+          <h3 style="margin:0 0 6px;font-size:18px;line-height:1.45">${escapeHtml(c.title)}</h3>
+          <div class="case-tags">${c.tags.map(t => `<span class="case-tag">${escapeHtml(t)}</span>`).join('')}</div>
+          <div class="case-theme">${c.themeHtml || escapeHtml(c.theme)}</div>
+          <div class="bridge-box">
+            <div class="bridge-box-title">信息 Bridge 要点</div>
+            ${c.bridgeHtml || escapeHtml(c.bridge)}
+          </div>
+          <div class="case-footer">
+            <div class="case-sources">
+              ${c.sources && c.sources.length ? '公开出处：' + c.sources.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">来源 ${i + 1} (${escapeHtml(shortDomain(u))})</a>`).join(' ｜ ') : ''}
+            </div>
+            <div class="case-actions">
+              <button class="btn-outline" type="button" data-toggle="case-body-${idx}">展开完整档案</button>
+              ${c.githubUrl ? `<a class="btn-outline" href="${c.githubUrl}" target="_blank" rel="noopener">原文档</a>` : ''}
+            </div>
+          </div>
+          <div class="case-full-body" id="case-body-${idx}">${c.bodyHtml || ''}</div>
         </div>
       `).join('');
+
+      box.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.toggle);
+          const isOpen = el.classList.toggle('open');
+          btn.textContent = isOpen ? '收起完整档案' : '展开完整档案';
+        });
+      });
     }
 
-    // 3. 带代价的出路地图
-    const BRIDGES = [
+    // 2. 带代价的出路地图
+    const DOMESTIC_BRIDGES = [
       { title: '1. 社区工作者 / 体制周边编外岗', cost: '代价：无编制、薪资涨幅低、12345 琐碎加班多', who: '本地户籍、急需止损续社保、或 30+ 求稳兜底者（参考 CASE-01 / CASE-08）。', step: '去本市/区政府官网或民政局官网搜近两年「社区工作者招聘公告」，核对户籍要求与到手薪资，绝不为非编岗花数万元报面试班。' },
       { title: '2. 公办技师学院「大学生技师班」', cost: '代价：需脱下学历面子、1–2年实操学习、车间/产线环境', who: '文科/基础白领薪资停滞、愿意学电气/数控/工业机器人等硬技术者（参考 CASE-06）。', step: '搜索「[所在省/市] 技师学院 大学生技师班」及人社局技能补贴目录，只认公办院校，避开 2–3 万元民办速成班。' },
       { title: '3. 外贸 / 跨境供应链产业带一线', cost: '代价：初期低底薪+提成、可能倒时差/跑仓库、小微企业管理粗放', who: '有英语四六级/小语种或内容基础、愿意去义乌/深圳/宁波/广州/青岛/佛山打拼者（参考 CASE-09）。', step: '先拿工资进工贸一体企业做跟单/运营助理学 3–6 个月，绝不裸资创业、绝不先交几千元买「陪跑课」。' },
-      { title: '4. 专业相关「一线苦活岗」跳板', cost: '代价：初期加班饱和、事务琐碎、底薪不高', who: '二战考研落榜、失去当年应届生身份的理工/医药/财会毕业生（参考 CASE-05）。', step: '立刻放弃死等校招，改投 CRC（临床试验协调员）、现场技术支持、代理记账内勤等对空窗期宽容的岗位，干半年拿硬项目经验。' },
-      { title: '5. 考场周边角色迁移（教务/学管/行政）', cost: '代价：收入天花板有限、沟通情绪消耗大', who: '应试基础弱但细心耐操、需要立刻恢复现金流和正向反馈者（参考 CASE-01）。', step: '把过去备考的资料整理、时间规划、考试流程熟稔度写成岗位优势，投递教培学管、高校/企业行政内勤。' },
-      { title: '6. 特岗教师 / 三支一扶「曲线入编」', cost: '代价：偏远乡镇 3 年服务期 + 转正后可能追加 5–6 年锁定期、财政差异', who: '能接受长期扎根基层或明确只做 3 年跳板拿定向资格者（参考 CASE-02）。', step: '报名前去人民网「领导留言板」搜「目标县名 + 特岗/工资/社保」，核实有无欠薪与追加服务期条款。' },
-      { title: '7. 🌍 中企出海驻外与海外业务岗（国际化路径）', cost: '代价：背井离乡、东南亚/中东/拉美/非洲生活与安全条件差异、回国再融入成本', who: '有基本英语/小语种或供应链/运营/工程背景、想跳出国内学历与空窗期内卷、用驻外补贴攒第一桶金者。', step: '优先去正规出海制造/新能源/消费电子/跨境企业官网查海外驻地校招与社招岗，坚决拒绝收高额「出海劳务中介费」的皮包公司。' },
-      { title: '8. 🌍 欧陆低学费公办硕士 / 德国双元制 / 澳新 WHV（国际化路径）', cost: '代价：6–12个月语言硬门槛、保证金/初期启动资金、海外体力或孤独适应期', who: '想跳出国内考研/考公独木桥、愿意用语言或技能换取新坐标系的普通家庭毕业生。', step: '直接查各国使馆/官方留学网（如 DAAD 德国学术交流中心、澳新移民局官网）核对真实门槛，绝不轻信十几万「海外保录套餐」。' }
+      { title: '4. 实体制造业与新能源工厂（双轨分流）', cost: '代价：普工 12 小时两班倒损耗大；职能岗多在远郊园区且文科门槛收紧', who: '急缺现金流短期 6–8 个月回血（选大厂直招正式普工），或想转 SQE/PMC/供应链/海外项目 PM 者（参考 CASE-15）。', step: '绕开地铁口高返费地推中介，直接去头部新能源与装备制造企业官网或长三角/珠三角直招岗核查底薪、社保与宿舍条件。' },
+      { title: '5. 专业相关「一线苦活岗」跳板', cost: '代价：初期加班饱和、事务琐碎、底薪不高', who: '二战考研落榜、失去当年应届生身份的理工/医药/财会毕业生（参考 CASE-05）。', step: '立刻放弃死等校招，改投 CRC（临床试验协调员）、现场技术支持、代理记账内勤等对空窗期宽容的岗位，干半年拿硬项目经验。' },
+      { title: '6. 特岗教师 / 三支一扶「曲线入编」', cost: '代价：偏远乡镇 3 年服务期 + 转正后可能追加 5–6 年锁定期、财政差异', who: '能接受长期扎根基层或明确只做 3 年跳板拿定向资格者（参考 CASE-02）。', step: '报名前去人民网「领导留言板」搜「目标县名 + 特岗/工资/社保」，核实有无欠薪与追加服务期条款。' }
     ];
-    document.getElementById('bridge-grid').innerHTML = BRIDGES.map(b => `
-      <div class="card">
-        <div class="cost-tag">${b.cost}</div>
-        <h3 style="margin:4px 0 8px;font-size:17px">${b.title}</h3>
-        <p style="font-size:14px;margin:6px 0"><strong>适合谁：</strong>${b.who}</p>
-        <p style="font-size:14px;margin:6px 0"><strong>下周第一步：</strong>${b.step}</p>
-      </div>
-    `).join('');
 
-    // 4. 空窗期话术生成器
+    const GLOBAL_BRIDGES = [
+      { title: '7. 🌍 德国双元制（Ausbildung）与欧陆技能转型', cost: '代价：德语 B1–B2 需 1 年啃下、首年税前津贴需达 €1,048 门槛、中小城镇孤独感与一线体力实操', who: '预算有限、愿意用 1 年学语言 + 3 年一线护理/机电/酒店实操换欧盟职业资格证与 8 小时工作制者（参考 CASE-12）。', step: '零费用先查官方入口 Make it in Germany 与联邦劳动局岗位库 arbeitsagentur.de，试学 14 天免费德语后再决定，绝不轻信十几万保录中介。' },
+      { title: '8. 🌍 中企出海驻外与海外业务岗', cost: '代价：背井离乡、非洲/中东/东南亚生活与安全差异、2026 东南亚工签门槛抬高、回国衔接风险', who: '目标清晰（攒第一桶金或拿一线出海履历）、有英语/小语种或海外销售/工程交付能力者（参考 CASE-13）。', step: '直接投递正规央国企、上市制造/新能源/消费电子企业的海外校招与社招岗，正规外派绝不向个人收中介费或押金，严禁旅游签入境务工。' },
+      { title: '9. 🌍 赴日正规工作（技人国 vs 特定技能 / 育成就劳）', cost: '代价：2026 严查技人国派遣且对人岗强制 N2、温泉酒店两头班伤膝盖、IT 派遣易遇待机断签', who: '本科对口且能冲 N2 走正社员（技人国），或愿意 2–3 年吃苦包吃住攒钱走特定技能 1 号者（参考 CASE-14）。', step: '核查日本入管局官方要求，用 Indeed Japan / Wantedly / Green 或日本持牌正规免费猎头摸底薪资，拉黑小红书「6 万挂靠免上班」黑中介。' }
+    ];
+
+    function renderBridgeCards(list, targetId) {
+      document.getElementById(targetId).innerHTML = list.map(b => `
+        <div class="card">
+          <div class="cost-tag">${b.cost}</div>
+          <h3 style="margin:4px 0 8px;font-size:17px">${b.title}</h3>
+          <p style="font-size:14px;margin:6px 0"><strong>适合谁：</strong>${b.who}</p>
+          <p style="font-size:14px;margin:6px 0"><strong>下周第一步：</strong>${b.step}</p>
+        </div>
+      `).join('');
+    }
+    renderBridgeCards(DOMESTIC_BRIDGES, 'bridge-domestic');
+    renderBridgeCards(GLOBAL_BRIDGES, 'bridge-global');
+
+    // 3. 空窗期话术生成器
     document.getElementById('gen-script').addEventListener('click', () => {
       const len = document.getElementById('gap-len').value;
       const exam = document.getElementById('gap-exam').value;
