@@ -16,15 +16,17 @@ OUT_FILE = ROOT / "site" / "data" / "cases.json"
 SITEMAP_FILE = ROOT / "site" / "sitemap.xml"
 
 TAG_RULES = [
+    ("AI时代/Junior", ["AI", "人工智能", "Junior", "初级岗位", "大模型", "Agent", "科研价值"]),
+    ("读研/读博", ["读博", "博士", "硕士", "研究生", "学术", "科研", "考博"]),
     ("考公", ["考公", "公务员", "国考", "省考"]),
     ("考研", ["考研", "二战", "申研"]),
     ("考编/特岗", ["考编", "特岗", "教编", "事业编"]),
     ("社工/编外", ["社工", "社区", "编外"]),
-    ("技能/技校", ["技校", "技师学院", "电气", "蓝领", "手艺", "双元制"]),
+    ("技能/技校", ["技校", "技师学院", "电气", "蓝领", "手艺", "双元制", "无人机", "飞手", "低空"]),
     ("外贸/产业带", ["义乌", "外贸", "跨境", "供应链"]),
     ("实体制造", ["制造业", "新能源工厂", "工厂", "进厂", "SQE", "车厂", "电池厂"]),
     ("国际化/出海", ["德国", "双元制", "Ausbildung", "出海", "驻外", "欧陆", "工签", "WHV", "日本", "技人国", "特定技能"]),
-    ("防坑/维权", ["保过", "协议班", "退费", "维权", "陷阱", "黑中介", "骗局", "付费内推"]),
+    ("防坑/维权", ["保过", "协议班", "退费", "维权", "陷阱", "黑中介", "骗局", "付费内推", "包就业"]),
 ]
 
 TABLE_SEP_RE = re.compile(r"^\|?[\s:-]+\|[\s|:-]+$")
@@ -40,7 +42,8 @@ def infer_tags(text: str) -> list[str]:
 
 def strip_md_inline(text: str) -> str:
     """移除行内 Markdown 符号，输出干净纯文本。"""
-    s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", text)
+    s = re.sub(r"<br\s*/?>", "；", text, flags=re.I)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
     s = re.sub(r"__([^_]+)__", r"\1", s)
     s = re.sub(r"`([^`]+)`", r"\1", s)
@@ -49,14 +52,19 @@ def strip_md_inline(text: str) -> str:
 
 
 def md_inline_to_html(text: str) -> str:
-    """把行内 Markdown（粗体、代码、链接、裸 URL）转为安全干净的 HTML。"""
-    s = html.escape(text.strip())
+    """把行内 Markdown（粗体、代码、链接、裸 URL、显式 <br> 换行）转为安全干净的 HTML。"""
+    # 先保护 Markdown 表格里常写的 <br> / <br/>
+    s = re.sub(r"<br\s*/?>", "___BR___", text.strip(), flags=re.I)
+    s = html.escape(s)
+    s = s.replace("___BR___", "<br />")
+
     # [label](url)
     s = re.sub(
         r"\[([^\]]+)\]\((https?://[^\s)]+)\)",
         r'<a href="\2" target="_blank" rel="noopener">\1</a>',
         s,
     )
+
     # `code` or `https://...`
     def _code_repl(m):
         val = m.group(1)
@@ -67,6 +75,7 @@ def md_inline_to_html(text: str) -> str:
     s = re.sub(r"`([^`]+)`", _code_repl, s)
     # **bold**
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+
     # bare URLs not already inside href="..." or >...</a>
     def _bare_url(m):
         url = m.group(1)
@@ -97,7 +106,6 @@ def _render_table(lines: list[str]) -> str:
     if body:
         parts.append("<tbody>")
         for r in body:
-            # pad or trim to header length
             padded = (r + [""] * len(head))[: len(head)]
             parts.append("<tr>" + "".join(f"<td>{md_inline_to_html(c)}</td>" for c in padded) + "</tr>")
         parts.append("</tbody>")
@@ -113,21 +121,29 @@ def md_block_to_html(md_text: str) -> str:
     n = len(raw_lines)
 
     in_ul = False
+    ul_li_open = False
     in_ol = False
     ol_li_open = False
     in_nested_ul = False
+    in_nested_ol = False
 
     def close_all_lists():
-        nonlocal in_ul, in_ol, ol_li_open, in_nested_ul
+        nonlocal in_ul, ul_li_open, in_ol, ol_li_open, in_nested_ul, in_nested_ol
         if in_nested_ul:
             out.append("</ul>")
             in_nested_ul = False
+        if in_nested_ol:
+            out.append("</ol>")
+            in_nested_ol = False
         if ol_li_open:
             out.append("</li>")
             ol_li_open = False
         if in_ol:
             out.append("</ol>")
             in_ol = False
+        if ul_li_open:
+            out.append("</li>")
+            ul_li_open = False
         if in_ul:
             out.append("</ul>")
             in_ul = False
@@ -171,23 +187,38 @@ def md_block_to_html(md_text: str) -> str:
             i += 1
             continue
 
-        # Ordered list item: `1. xxx`
+        # Ordered list item: `1. xxx` (支持顶层与嵌套在无序列表下的 `  1. xxx`)
         m_ol = re.match(r"^(\d+)[.、]\s+(.+)$", ln)
-        if m_ol and indent < 2:
-            if in_ul:
-                out.append("</ul>")
-                in_ul = False
-            if in_nested_ul:
-                out.append("</ul>")
-                in_nested_ul = False
-            if ol_li_open:
-                out.append("</li>")
-                ol_li_open = False
-            if not in_ol:
-                out.append('<ol class="md-list">')
-                in_ol = True
-            out.append(f"<li>{md_inline_to_html(m_ol.group(2))}")
-            ol_li_open = True
+        if m_ol:
+            if in_ul and ul_li_open and indent >= 2:
+                if in_nested_ul:
+                    out.append("</ul>")
+                    in_nested_ul = False
+                if not in_nested_ol:
+                    out.append('<ol class="md-sublist md-subol">')
+                    in_nested_ol = True
+                out.append(f"<li>{md_inline_to_html(m_ol.group(2))}</li>")
+            else:
+                if in_nested_ul:
+                    out.append("</ul>")
+                    in_nested_ul = False
+                if in_nested_ol:
+                    out.append("</ol>")
+                    in_nested_ol = False
+                if ul_li_open:
+                    out.append("</li>")
+                    ul_li_open = False
+                if in_ul:
+                    out.append("</ul>")
+                    in_ul = False
+                if ol_li_open:
+                    out.append("</li>")
+                    ol_li_open = False
+                if not in_ol:
+                    out.append('<ol class="md-list">')
+                    in_ol = True
+                out.append(f"<li>{md_inline_to_html(m_ol.group(2))}")
+                ol_li_open = True
             i += 1
             continue
 
@@ -195,7 +226,14 @@ def md_block_to_html(md_text: str) -> str:
         m_ul = re.match(r"^[-*•]\s+(.+)$", ln)
         if m_ul:
             if in_ol and ol_li_open and indent >= 2:
-                # Nested bullet under current <ol><li>, keeping numbering continuous!
+                if not in_nested_ul:
+                    out.append('<ul class="md-sublist">')
+                    in_nested_ul = True
+                out.append(f"<li>{md_inline_to_html(m_ul.group(1))}</li>")
+            elif in_ul and ul_li_open and indent >= 2:
+                if in_nested_ol:
+                    out.append("</ol>")
+                    in_nested_ol = False
                 if not in_nested_ul:
                     out.append('<ul class="md-sublist">')
                     in_nested_ul = True
@@ -204,16 +242,23 @@ def md_block_to_html(md_text: str) -> str:
                 if in_nested_ul:
                     out.append("</ul>")
                     in_nested_ul = False
+                if in_nested_ol:
+                    out.append("</ol>")
+                    in_nested_ol = False
                 if ol_li_open:
                     out.append("</li>")
                     ol_li_open = False
                 if in_ol:
                     out.append("</ol>")
                     in_ol = False
+                if ul_li_open:
+                    out.append("</li>")
+                    ul_li_open = False
                 if not in_ul:
                     out.append('<ul class="md-list">')
                     in_ul = True
-                out.append(f"<li>{md_inline_to_html(m_ul.group(1))}</li>")
+                out.append(f"<li>{md_inline_to_html(m_ul.group(1))}")
+                ul_li_open = True
             i += 1
             continue
 
@@ -239,12 +284,10 @@ def extract_urls(text: str) -> list[str]:
 
 def extract_bridge_md(text: str) -> str:
     """精确提取案例的「信息 Bridge / 冷静提炼 / 行动清单」## 章节，完整保留，绝不误匹配文首 # 标题。"""
-    # 只在真正的 ## 章节标题处分割，忽略文首的 # 元数据块
     h2_sections = [s for s in re.split(r"(?m)^(?=##\s+)", text) if s.startswith("## ")]
     if not h2_sections:
         return ""
 
-    # 优先精确匹配「信息 Bridge」章节，其次匹配「冷静提炼 / 可复制 / 防坑 / 行动清单」
     bridge_secs = [
         s for s in h2_sections
         if any(k in s.splitlines()[0] for k in ["信息 Bridge", "信息Bridge"])
@@ -256,7 +299,6 @@ def extract_bridge_md(text: str) -> str:
         ]
     target = bridge_secs[-1] if bridge_secs else h2_sections[-1]
 
-    # 去掉该章节顶部的 ## 标题行与尾部分隔线，保留完整内容（不再硬切 12 行导致半截话）
     kept = []
     for ln in target.splitlines()[1:]:
         if ln.strip() in ("---", "***"):
@@ -293,7 +335,7 @@ def parse_case(md_path: Path) -> dict:
         "theme": strip_md_inline(theme_md),
         "themeHtml": md_inline_to_html(theme_md),
         "tags": infer_tags(title + "\n" + theme_md + "\n" + raw[:900]),
-        "sources": urls[:3],
+        "sources": urls[:4],
         "bridge": strip_md_inline(bridge_md),
         "bridgeHtml": md_block_to_html(bridge_md),
         "bodyHtml": extract_full_body_html(raw),

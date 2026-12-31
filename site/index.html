@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>上岸之外 · 真实人物志与带代价的出路档案馆</title>
-  <meta name="description" content="免费开源、绝不卖课的考公/考编/考研真实出路档案馆：15+组可核查普通人转型人物志、带代价的国内与国际化出路信息Bridge地图、空窗期面试应答参考、防割韭菜避坑红线与同路人轻互助讨论区。" />
-  <meta name="keywords" content="考公失败怎么办,考研落榜出路,脱产考公空窗期简历,社区社工真实待遇,付费内推骗局,德国双元制真实账本,中企出海驻外,赴日工签真相,本科生进制造业,上岸之外" />
+  <title>上岸之外 · AI时代普通年轻人真实人物志与带代价的出路档案馆</title>
+  <meta name="description" content="免费开源、绝不卖课的现实出路档案馆：面向考公/考编/考研备考与落榜者、AI时代遭遇Junior招聘收紧的大学生、以及面临AI价值危机的在读硕博。提供19组可核查真实人物志、出路账本横向对比器、简历去水化转译、交钱前防坑自查清单与同路人讨论区。" />
+  <meta name="keywords" content="考公失败怎么办,考研落榜出路,AI时代Junior求职,读研读博AI焦虑,脱产考公空窗期简历,欧陆低学费公立硕士,德国双元制真实账本,赴日工签真相,无人机飞手考证骗局,付费内推骗局,上岸之外" />
   <link rel="canonical" href="https://yunsong0922.github.io/beyond-the-shore/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="上岸之外 · 真实人物志与带代价的出路档案馆" />
-  <meta property="og:description" content="给没上岸的普通人：可核查的真实转型人物志、带代价的国内与国际化出路地图、空窗期话术与防割韭菜红线（公益开源、不卖课）。" />
+  <meta property="og:description" content="当单一上岸模板（铁饭碗 / 刷学历 / 传统Junior学徒制）同步失灵：19组可核查真实档案、出路账本对比器、AI时代定位重构与防割韭菜核验工具（公益开源、绝不卖课）。" />
   <meta property="og:url" content="https://yunsong0922.github.io/beyond-the-shore/" />
   <style>
     :root {
@@ -37,9 +37,9 @@
     header {
       background: linear-gradient(135deg, #20463b 0%, #2c5f4f 100%);
       color: #fff;
-      padding: 44px 20px 36px;
+      padding: 40px 20px 34px;
     }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
     .badge {
       display: inline-block;
       background: rgba(255,255,255,0.16);
@@ -49,9 +49,9 @@
       margin-bottom: 12px;
     }
     h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: 0.5px; }
-    .subtitle { max-width: 760px; color: rgba(255,255,255,0.92); font-size: 15px; margin: 0 0 18px; }
+    .subtitle { max-width: 820px; color: rgba(255,255,255,0.93); font-size: 15px; margin: 0 0 16px; }
     .principles {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
     }
     .principles span {
       background: rgba(255,255,255,0.12);
@@ -108,6 +108,7 @@
       font-size: 13px;
       cursor: pointer;
       color: var(--ink);
+      transition: all .15s;
     }
     .tag-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
@@ -157,6 +158,7 @@
       padding-left: 18px;
       list-style-type: disc;
     }
+    .md-sublist.md-subol { list-style-type: decimal; }
     .md-sublist li {
       margin: 3px 0;
       color: #374151;
@@ -201,7 +203,7 @@
       margin: 4px 0;
       word-break: break-word;
     }
-    .md-list code, .bridge-box code, p code {
+    .md-list code, .bridge-box code, p code, td code {
       background: #eef1ef;
       padding: 1px 5px;
       border-radius: 4px;
@@ -276,13 +278,52 @@
       margin-top: 6px;
     }
     .group-label {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--accent);
       margin: 22px 0 12px;
       padding-left: 10px;
       border-left: 4px solid var(--accent);
     }
+    .compare-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px;
+    }
+    .compare-pill {
+      border: 1px solid var(--border);
+      background: #faf9f6;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .compare-pill.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fcfbf8;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .check-item input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--accent); }
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .status-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #f59e0b; }
+    .status-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid #86b3a3; }
+    .status-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid #fca5a5; }
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 0;
@@ -296,59 +337,104 @@
 <body>
   <header>
     <div class="wrap">
-      <div class="badge">开源公益项目 · 真实出路档案馆 &amp; 信息 Bridge</div>
+      <div class="badge">开源公益项目 · V3 定位升维 · 真实出路档案馆 &amp; 信息 Bridge</div>
       <h1>上岸之外</h1>
-      <p class="subtitle">面向考公、考编、考研备考者及落榜者的冷静参考站。当一场考试注定有 98% 以上的人进不了门，落榜就不是个人污点，而是结构常态。这里不卖课、不灌鸡汤、不编逆袭爽文，只提供可核查的普通人样本、带代价的出路地图，和下周就能迈出的第一步。</p>
+      <p class="subtitle">面向 AI 时代与存量竞争期所有面临路径动摇的普通年轻人——无论你是考公/考编/考研落榜者、遭遇 Junior 招聘收紧的大学生与初级职场人，还是在 AI 冲击下怀疑自我价值的在读/拟读硕博。当单一「上岸模板」同步失灵，这里不卖课、不灌鸡汤，只提供可核查的普通人样本、带代价的出路账本对比，和下周就能迈出的第一步。</p>
       <div class="principles">
-        <span>1. 先去羞耻，再谈行动</span>
+        <span>1. 先去羞耻，看清结构现实</span>
         <span>2. 每条路径都写清隐性代价</span>
         <span>3. 拆出下周能做的第一步</span>
-        <span>4. 绝不卖课、绝不割韭菜</span>
+        <span>4. 永久免费开源、绝不卖课</span>
       </div>
     </div>
   </header>
 
   <nav>
     <div class="wrap nav-inner">
-      <button class="nav-btn active" data-tab="cases">① 真实人物志 (<span id="case-count">15</span>组)</button>
-      <button class="nav-btn" data-tab="bridge">② 带代价的出路地图</button>
-      <button class="nav-btn" data-tab="resume">③ 空窗期话术 &amp; 防坑雷达</button>
+      <button class="nav-btn active" data-tab="cases">① 真实人物志 (<span id="case-count">19</span>组)</button>
+      <button class="nav-btn" data-tab="bridge">② 出路地图 &amp; 账本对比</button>
+      <button class="nav-btn" data-tab="resume">③ 定位重构、话术 &amp; 防坑雷达</button>
       <button class="nav-btn" data-tab="forum">④ 同路人讨论区</button>
-      <button class="nav-btn" data-tab="submit">⑤ 匿名投稿与求助</button>
+      <button class="nav-btn" data-tab="submit">⑤ 匿名投稿与共建</button>
     </div>
   </nav>
 
   <main class="wrap">
-    <!-- Tab 1: 真实人物志（默认首页） -->
+    <!-- Tab 1: 真实人物志（默认首页，绝不强行弹窗做题） -->
     <section id="tab-cases" class="active">
       <div class="section-head">
         <h2>真实人物志档案馆（全部附公开可核查出处）</h2>
-        <p>专门记录普通人怎么从考场里安全落地、算清真实账本与踩过的坑。点击标签筛选与你处境相近的真实样本，也可展开阅读完整档案。</p>
+        <p>记录普通人如何在考公考研失利、AI 挤压初级岗、硕博价值焦虑与海外求职现实中算清账本、避开骗局并安全落地。点击标签按处境筛选，或直接展开阅读完整档案。</p>
       </div>
       <div class="tag-bar" id="case-tags"></div>
       <div id="case-list"></div>
     </section>
 
-    <!-- Tab 2: 带代价的出路地图 -->
+    <!-- Tab 2: 带代价的出路地图 + 出路账本横向对比器 -->
     <section id="tab-bridge">
       <div class="section-head">
-        <h2>带代价的出路信息 Bridge 地图</h2>
-        <p>每条路都有真实门槛与隐性成本。先看清代价再做选择，永远比被焦虑推着瞎撞安全。</p>
+        <h2>带代价的出路地图 &amp; 横向账本对比器</h2>
+        <p>不搞算命打分，直接把真实前置成本、1 年现金流、隐性代价与退出退路并排摊开。先看清代价再做决定，永远比被焦虑推着瞎撞安全。</p>
       </div>
-      <div class="group-label">国内现实落脚路径</div>
+
+      <!-- 新上线 Product 模块 1：出路账本横向对比器 -->
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:18px">出路账本横向对比器（勾选 2–4 条路径并排算账）</h3>
+        <p style="margin:0 0 8px;color:var(--muted);font-size:13.5px">点击下方胶囊自由切换你想比较的现实路径，表格将实时并排展示前期投入、第 1 年现金流与核心隐性代价：</p>
+        <div class="compare-pills" id="compare-pills"></div>
+        <div class="md-table-wrap" id="compare-table-wrap"></div>
+      </div>
+
+      <div class="group-label">A. AI 时代 Junior 破局与在读硕博价值重构</div>
+      <div class="grid-2" id="bridge-ai"></div>
+
+      <div class="group-label">B. 国内现实落脚与硬技能转型（含风口考证去滤镜）</div>
       <div class="grid-2" id="bridge-domestic"></div>
-      <div class="group-label">国际化与出海路径（先查官方政策，严防黑中介）</div>
+
+      <div class="group-label">C. 国际化与出海路径（先查官方政策，严防黑中介）</div>
       <div class="grid-2" id="bridge-global"></div>
     </section>
 
-    <!-- Tab 3: 空窗期话术 & 防坑雷达 -->
+    <!-- Tab 3: AI时代定位重构、空窗期话术 & 防坑雷达 -->
     <section id="tab-resume">
       <div class="section-head">
-        <h2>空窗期面试话术参考 &amp; 防割韭菜避坑雷达</h2>
-        <p>承认脱产备考并不可耻，关键是用「复盘与止损视角」把主动权拿回自己手里，同时先守住钱包。</p>
+        <h2>AI 时代简历重构、空窗期话术 &amp; 防坑核验雷达</h2>
+        <p>把空窗期与 Junior/学术焦虑翻译成企业真正听得懂的交付语言，并在掏出任何一笔培训费/中介费/留学费前，先跑一遍官方防坑自查。</p>
       </div>
+
+      <!-- 模块 1：AI 时代 Junior / 硕博简历去水化转译 -->
       <div class="card">
-        <h3 style="margin-top:0">空窗期应答参考生成器（纯本地生成）</h3>
+        <h3 style="margin-top:0">AI 时代 Junior &amp; 硕博简历「去水化」转译对照（CASE-16 / 17）</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:-4px">2026 招聘现场已对“熟练使用大模型”和“堆砌常规论文”彻底免疫。把左侧虚词替换成右侧可验证的交付证据：</p>
+        <div class="md-table-wrap">
+          <table class="md-table">
+            <thead>
+              <tr>
+                <th>常见无效写法（HR 已免疫）</th>
+                <th>企业真正愿意付薪的改写方式（附核验与兜底证据）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>“熟练使用 ChatGPT / DeepSeek / Cursor 等 AI 工具，学习能力强”</td>
+                <td>“针对 XX 业务痛点搭建自动化工作流，将原本 4 小时的资料整理压至 25 分钟，并建立 5 项人工复核清单把幻觉错漏率压至 1% 以下（附公开演示链接）”</td>
+              </tr>
+              <tr>
+                <td>“在读硕士/博士，发表 SCI / 核心期刊论文 X 篇，熟悉文献综述”</td>
+                <td>“在真实实验/田野数据缺失场景下独立设计验证基准（Benchmark），主导解决 XX 非标瓶颈问题，具备跨部门推进落地与结果担责经验”</td>
+              </tr>
+              <tr>
+                <td>“应届生/零经验，但态度诚恳、愿意从头学起”</td>
+                <td>“已提前拆解贵司近 3 个月公开业务/产品痛点，附 1 份可直接上手落地的改进方案/作品集 Demo，入职首周即可对接一线交付”</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 模块 2：空窗期务实应答生成器 -->
+      <div class="card">
+        <h3 style="margin-top:0">脱产空窗期面试应答参考生成器（纯本地生成）</h3>
         <div class="grid-2">
           <div>
             <label>脱产备考时长</label>
@@ -385,14 +471,45 @@
         <div class="bridge-box" id="script-output" style="display:none;margin-top:14px;white-space:pre-line"></div>
       </div>
 
+      <!-- 新上线 Product 模块 2：交钱前 5 步防坑自查清单 -->
       <div class="card">
-        <h3 style="margin-top:0">防割韭菜五条红线（先守住钱包）</h3>
+        <h3 style="margin-top:0">交钱 / 签约前「5 步防坑核验自查清单」（先守住钱包）</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:-4px">凡是准备花超过 <strong>2,000 元</strong> 报班、考证、办出国或入职陌生小公司前，请逐项完成以下 5 步官方核验（全勾完再决定）：</p>
+        <div id="scam-checklist">
+          <label class="check-item">
+            <input type="checkbox" class="scam-cb" />
+            <span><strong>1. 查主体底细</strong>：已在企查查/天眼查核对签约公司全称、成立时长（警惕 &lt;1 年新壳）、<strong>社保参保人数</strong>与司法涉诉/欠薪记录，确认不是皮包代理或无办学许可机构。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="scam-cb" />
+            <span><strong>2. 查官方资质原页</strong>：不看中介/博主截图，已亲手核对对应官方入口（无人机考证查民航局 <a href="https://uom.caac.gov.cn" target="_blank" rel="noopener">UOM</a>；出国劳务查商务部 <a href="http://fec.mofcom.gov.cn" target="_blank" rel="noopener">对外劳务名录</a>；赴德查 <a href="https://www.make-it-in-germany.com" target="_blank" rel="noopener">Make it in Germany</a> / <a href="https://www.daad.de" target="_blank" rel="noopener">DAAD</a>；赴日查 <a href="https://www.moj.go.jp/isa/" target="_blank" rel="noopener">日本入管局</a>）。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="scam-cb" />
+            <span><strong>3. 查退费口碑</strong>：已在黑猫投诉、中国裁判文书网、小红书/知乎搜索「机构全称 + 退费 / 欠薪 / 骗局 / 维权」，确认无成批拖欠退费或暴雷记录。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="scam-cb" />
+            <span><strong>4. 划清合同文字游戏</strong>：已逐条确认费用全包（无隐藏食宿/补考/场地二次收费）、实操/服务时长写进白纸黑字、收款方与实际执行方一致（绝不打给第三方个人或抽成协会），且不被“免费实习也算包就业”条款坑骗。</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" class="scam-cb" />
+            <span><strong>5. 守住零借贷红线</strong>：本次投入完全在自有闲钱承受范围内，<strong>绝不办理培训贷、分期贷或刷爆信用卡</strong>，即便失败也不会影响未来 6 个月基本生活。</span>
+          </label>
+        </div>
+        <div id="scam-status" class="status-banner status-danger">当前已完成 0 / 5 项官方核验 —— 请先暂停付款或签约，逐项核查后再做决定。</div>
+      </div>
+
+      <!-- 防割韭菜六条红线 -->
+      <div class="card">
+        <h3 style="margin-top:0">防割韭菜六条硬红线</h3>
         <ul class="md-list">
           <li><strong>「不过全退」高价保过协议班（CASE-07）</strong>：头部机构亦频繁出现退费拖延甚至需起诉维权；中途找到工作弃考或出勤率未达标常被扣除大半费用。<strong>铁律：凡超 5,000 元、靠退费承诺诱导签贷/刷卡的班，一律不报。</strong></li>
-          <li><strong>「付费内推 / 央国企直签 / 关系买编」（CASE-10）</strong>：头部企业与五部门已多次明确声明正式与实习岗位绝不收费，凡声称交数万元包进大厂或央国企的，一律拒绝。</li>
-          <li><strong>「零门槛出国 / 德国双元制保录 / 赴日挂靠黑中介 / 境外高薪淘金」（CASE-12 / 13 / 14）</strong>：正规中企外派与日本正规猎头不向求职者收高额中介费或押金；凡诱导旅游签/免签入境“落地转工签”、或拿技人国签干保洁流水线的，一律远离并核验官方名录。</li>
-          <li><strong>「工厂高返费地推中介 &amp; 急于求职时的灰产/白嫖初创」（CASE-05 / 15）</strong>：进厂只走企业官方直招，入职中小企业前必查企查查/天眼查主营业务与参保人数，遇克扣工资留证直拨 12345 劳动监察。</li>
-          <li><strong>高价「0 基础副业 / 跨境陪跑课」</strong>：动辄 3,000–8,000 元的「配音/AI写作/跨境陪跑」本质赚的是焦虑者的学费。想转行业，先去实体公司拿工资学 3 个月，绝不先交学费。</li>
+          <li><strong>「付费内推 / 央国企直签 / 关系买编」（CASE-10）</strong>：头部企业与五部门多次声明正式与实习岗位绝不收费，凡声称交数万元包进大厂或央国企的，一律拒绝。</li>
+          <li><strong>「AI 速成全栈营 / 无人机考证包就业 / 伪转型副业课」（CASE-16 / 19）</strong>：动辄 3,980–33,800 元的 AI 培训、配音/跨境陪跑及无人机“包拿双证包就业”班，往往被中间渠道抽成近半，合同甚至把无薪实习算作“就业成功”。想入行先去实体公司拿工资学，绝不先交焦虑税。</li>
+          <li><strong>「欧陆公立保录 / 德国双元制中介 / 赴日挂靠 / 境外高薪淘金」（CASE-12 / 13 / 14 / 18）</strong>：正规中企外派与日本正规猎头不向求职者收高额中介费或押金；严防把收费私立校包装成“欧陆免学费保录”、旅游签入境“落地转工签”或拿技人国签干流水线保洁的黑中介。</li>
+          <li><strong>「工厂高返费地推中介 &amp; 白嫖初创公司」（CASE-05 / 15）</strong>：进厂只走企业官方直招；入职中小企业前必查企查查/天眼查主营业务与参保人数，遇克扣工资留证直拨 12345 劳动监察。</li>
+          <li><strong>「借贷续命」一票否决线</strong>：无论是脱产二战、考证买课还是借钱留学，<strong>凡需要背网贷/消费贷才能启动的翻身方案，一律一票否决</strong>——先回市场拿正现金流，永远比背债赌明天安全。</li>
         </ul>
       </div>
     </section>
@@ -401,13 +518,13 @@
     <section id="tab-forum">
       <div class="section-head">
         <h2>同路人轻互助讨论区（零广告 · 严禁卖课）</h2>
-        <p>这里直接连通开源社区讨论区，你可以围绕「止损与重启」「空窗期求职」「国内转型」「国际化/出海出路」自由发帖、留言交流或互相补充真实信息。</p>
+        <p>直连开源社区讨论区，欢迎围绕「考公考研止损」「AI 时代 Junior 求职」「在读硕博转向」「国内实体与国际化实操」「防骗曝光」自由发帖、算真账、补线索。</p>
       </div>
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px">
           <div>
             <strong>三种参与方式：</strong>
-            <span style="color:var(--muted);font-size:13.5px">① 下方直接留言互动（使用 GitHub 账号）；② 点击按钮发起独立主题帖；③ 不想露账号请切到「⑤ 匿名投稿与求助」发邮件。</span>
+            <span style="color:var(--muted);font-size:13.5px">① 下方直接留言互动（使用 GitHub 账号）；② 点击按钮发起独立主题帖；③ 不想露账号请切到「⑤ 匿名投稿与共建」发邮件。</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="btn" href="https://github.com/yunsong0922/beyond-the-shore/discussions/new/choose" target="_blank" rel="noopener">发起新讨论帖</a>
@@ -434,34 +551,38 @@
             async>
           </script>
         </div>
-        <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">提示：如当前网络加载评论框较慢，可直接点击上方「查看全部主题帖」进入讨论区，或切到「⑤ 匿名投稿与求助」发送邮件至 <code>yunsong0922@163.com</code>。</p>
+        <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted)">提示：如当前网络加载评论框较慢，可直接点击上方「查看全部主题帖」进入讨论区，或切到「⑤ 匿名投稿与共建」发送邮件至 <code>yunsong0922@163.com</code>。</p>
       </div>
     </section>
 
-    <!-- Tab 5: 匿名投稿与求助 -->
+    <!-- Tab 5: 匿名投稿与共建 -->
     <section id="tab-submit">
       <div class="section-head">
-        <h2>一手真实故事匿名投稿 &amp; 轻互助连接</h2>
-        <p>如果你已经走出考场、愿意把真实经历和踩过的坑留给后来者；或正卡在十字路口需要某个具体方向的现实信息，欢迎来信。</p>
+        <h2>一手真实故事匿名投稿 &amp; 开源共建</h2>
+        <p>无论你是走出考场的备考者、在 AI 浪潮里摸索出新路的大学生/初级职场人、还是重新定位价值的在读/已退场硕博，欢迎把真实账本和踩过的坑留给后来者。</p>
       </div>
       <div class="card">
-        <h3 style="margin-top:0">直接邮件投稿 / 求助</h3>
+        <h3 style="margin-top:0">直接邮件投稿 / 求助 / 线索勘误</h3>
         <p>指定匿名接收邮箱：<strong><code>yunsong0922@163.com</code></strong></p>
-        <p style="color:var(--muted);font-size:14px">承诺：严格脱敏（自动隐藏手机号、单位名与个人身份信息），绝不卖课、绝不推销、绝不为了流量编造爽文。</p>
+        <p style="color:var(--muted);font-size:14px">承诺：严格脱敏（自动隐藏手机号、学校/单位名与个人身份信息），绝不卖课、绝不推销、绝不为了流量编造爽文。</p>
         <p><strong>建议在邮件里简单写清 4 件事（哪怕只有 300 字）：</strong></p>
         <ol style="font-size:14px">
-          <li>你的大致背景（学历/专业/备考了几年）；</li>
-          <li>决定止损或被迫转向的那个转折点；</li>
-          <li>后来是怎么找到第一份过渡工作或落脚点的（以及真实薪资、强度、踩过的坑）；</li>
+          <li>你的大致背景（学历/专业/备考或求职/在读阶段）；</li>
+          <li>决定止损、转向或重构定位的那个真实转折点；</li>
+          <li>后来走通的现实路径或踩过的坑（附大致薪资区间、门槛、真实代价）；</li>
           <li>是否允许匿名整理进《真实人物志》帮助后来者。</li>
         </ol>
-        <a class="btn" href="mailto:yunsong0922@163.com?subject=%E3%80%90%E4%B8%8A%E5%B2%B8%E4%B9%8B%E5%A4%96%E6%8A%95%E7%A8%BF/%E6%B1%82%E5%8A%A9%E3%80%91&body=1.%20%E6%88%91%E7%9A%84%E5%A4%A7%E8%87%B4%E8%83%8C%E6%99%AF%EF%BC%88%E5%AD%A6%E5%8E%86/%E4%B8%93%E4%B8%9A/%E5%A4%87%E8%80%83%E6%97%B6%E9%95%BF%EF%BC%89%EF%BC%9A%0A2.%20%E6%88%91%E7%9A%84%E8%BD%AC%E6%8A%98%E7%82%B9%E6%88%96%E5%BD%93%E4%B8%8B%E5%9B%B0%E6%83%91%EF%BC%9A%0A3.%20%E8%B5%B0%E9%80%9A%E7%9A%84%E8%B7%AF%E5%BE%84%E6%88%96%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91%EF%BC%9A%0A4.%20%E6%98%AF%E5%90%A6%E5%90%8C%E6%84%8F%E5%8C%BF%E5%90%8D%E6%95%B4%E7%90%86%E5%85%AC%E5%BC%80%EF%BC%88%E6%98%AF/%E5%90%A6%EF%BC%89%EF%BC%9A">打开邮箱客户端一键投稿</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn" href="mailto:yunsong0922@163.com?subject=%E3%80%90%E4%B8%8A%E5%B2%B8%E4%B9%8B%E5%A4%96%E6%8A%95%E7%A8%BF/%E6%B1%82%E5%8A%A9%E3%80%91&body=1.%20%E6%88%91%E7%9A%84%E5%A4%A7%E8%87%B4%E8%83%8C%E6%99%AF%EF%BC%88%E5%AD%A6%E5%8E%86/%E4%B8%93%E4%B8%9A/%E5%A4%87%E8%80%83%E6%88%96%E5%9C%A8%E8%AF%BB%E9%98%B6%E6%AE%B5%EF%BC%89%EF%BC%9A%0A2.%20%E6%88%91%E7%9A%84%E8%BD%AC%E6%8A%98%E7%82%B9%E6%88%96%E5%BD%93%E4%B8%8B%E5%9B%B0%E6%83%91%EF%BC%9A%0A3.%20%E8%B5%B0%E9%80%9A%E7%9A%84%E8%B7%AF%E5%BE%84%E6%88%96%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91%EF%BC%9A%0A4.%20%E6%98%AF%E5%90%A6%E5%90%8C%E6%84%8F%E5%8C%BF%E5%90%8D%E6%95%B4%E7%90%86%E5%85%AC%E5%BC%80%EF%BC%88%E6%98%AF/%E5%90%A6%EF%BC%89%EF%BC%9A">打开邮箱客户端一键投稿</a>
+          <a class="btn-outline" style="padding:10px 16px;font-size:14px" href="https://github.com/yunsong0922/beyond-the-shore/blob/main/00_%E9%A1%B9%E7%9B%AE%E6%80%BB%E7%BA%B2.md" target="_blank" rel="noopener">查看 V3 定位总纲与产品演进路线</a>
+          <a class="btn-outline" style="padding:10px 16px;font-size:14px" href="https://github.com/yunsong0922/beyond-the-shore/issues/new" target="_blank" rel="noopener">通过 GitHub Issue 提交纠错/新选题</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">上岸之外 · 开源公益文档与真实出路档案馆 · 最近更新：<span id="updated-at">2026-12-26</span> · 投稿与联系：yunsong0922@163.com</div>
+    <div class="wrap">上岸之外 · 开源公益文档与真实出路档案馆 · 最近更新：<span id="updated-at">2026-12-31</span> · 投稿与联系：yunsong0922@163.com</div>
   </footer>
 
   <script>
@@ -502,7 +623,7 @@
       }
     }
 
-    // 1. 加载案例库（默认首页）
+    // 1. 加载真实人物志（默认首屏）
     let allCases = [];
     let currentTag = '全部';
     fetch('./data/cases.json?v=' + Date.now(), { cache: 'no-cache' }).then(r => r.json()).then(data => {
@@ -533,7 +654,7 @@
     function renderCases() {
       const box = document.getElementById('case-list');
       const list = currentTag === '全部' ? allCases : allCases.filter(c => c.tags.includes(currentTag));
-      box.innerHTML = list.map((c, idx) => `
+      box.innerHTML = list.map(c => `
         <div class="card">
           <h3 style="margin:0 0 6px;font-size:18px;line-height:1.45">${escapeHtml(c.title)}</h3>
           <div class="case-tags">${c.tags.map(t => `<span class="case-tag">${escapeHtml(t)}</span>`).join('')}</div>
@@ -564,20 +685,155 @@
       });
     }
 
-    // 2. 带代价的出路地图
+    // 2A. 出路账本横向对比器（Path Ledger Compare）
+    const PATH_LEDGERS = [
+      {
+        id: 'retry',
+        name: '脱产二战考公/考研',
+        upfront: '1 年时间 + 1–3 万生活/资料费（严禁报高价协议班）',
+        cashflow: '0 元（纯消耗积蓄或家庭支持）',
+        cost: '应届生身份流失、简历空窗拉长、情绪内耗与社会脱节风险极高',
+        exit: '可逆性低（超 2 年脱产后社招显著贬值）',
+        ref: 'CASE-03 / 04 / 05 / 11'
+      },
+      {
+        id: 'social',
+        name: '社区社工 / 编外缓冲',
+        upfront: '0 学费，备考周期 1–2 个月',
+        cashflow: '月到手约 3,000–5,500 元 + 恢复社保',
+        cost: '无正式编制、涨幅低、12345 与群众琐碎事务多',
+        exit: '高（先拿现金流破封闭，可随时边工作边考或转行）',
+        ref: 'CASE-01 / 08'
+      },
+      {
+        id: 'ai_sme',
+        name: 'AI 增强型中小企/实体业务',
+        upfront: '0 学费，1–2 周做出 2 个真实工作流 Demo',
+        cashflow: '月薪约 5,000–10,000 元（依城市与业务提成）',
+        cost: '中小企流程粗放、需亲自担责交付且自己查 AI 错漏',
+        exit: '高（攒真实业务交付履历，避开纯初级白领淘汰潮）',
+        ref: 'CASE-16'
+      },
+      {
+        id: 'grad_pivot',
+        name: '硕博「在场化」转向 / 产业切出',
+        upfront: '0 额外学费，调整课题或提前 6 个月做产业衔接',
+        cashflow: '读研助学金或切入产业研发/评测岗（年薪 15–30 万视专业）',
+        cost: '需放弃“水常规论文”幻觉，直面湿实验/田野或退出学术界心理落差',
+        exit: '中高（越早看清教职窄门，转向窗口越宽）',
+        ref: 'CASE-17'
+      },
+      {
+        id: 'factory',
+        name: '头部新能源/制造直招',
+        upfront: '0 中介费（只走官网直招）',
+        cashflow: '普工 5,000–8,000 元/月（8 个月实存约 5–7 万）；职能岗 6,000–12,000 元',
+        cost: '普工 12 小时两班倒透支身体；职能岗多在远郊园区且文科门槛收紧',
+        exit: '中（普工必须写死 6–8 个月撤离期，切勿长期耗在产线）',
+        ref: 'CASE-15'
+      },
+      {
+        id: 'ausbildung',
+        name: '德国双元制 Ausbildung',
+        upfront: '1 年学德语至 B1–B2 + 3–6 万 DIY 安全垫（绝不交十几万保录费）',
+        cashflow: '3 年培训期月税前约 €1,048+ 津贴，基本覆盖当地简朴生活',
+        cost: '德语高门槛、2024 获批仅约 400 例、中小城孤独与一线体力实操',
+        exit: '中（换取欧盟职业资格与规范工时，中途退学沉没成本高）',
+        ref: 'CASE-12'
+      },
+      {
+        id: 'eu_master',
+        name: '欧陆低学费公立硕士',
+        upfront: 'APS/语言准备 6–12 月 + 首年 10–18 万预算（德自保金 €11,904/年）',
+        cashflow: '读书期可打学生工（德每周 20 小时）补贴生活费',
+        cost: '名义 2 年常延毕至 2.5–3.5 年；2026 留欧求职极卷（103 投 1 Offer）且小语种门槛高',
+        exit: '中低（若最终回国，未必比国内硕士或早工作 3 年占优）',
+        ref: 'CASE-18'
+      },
+      {
+        id: 'japan',
+        name: '赴日正规工作（技人国/特定技能）',
+        upfront: '日语 N2（白领）或 N4+技能试（现场岗），0 收费直投/持牌猎头',
+        cashflow: '厚劳省普查月均 25.4 万（特定技能）至 34.3 万日元（技人国）',
+        cost: '2026 严管派遣且对人岗强制 N2；温泉酒店两头班伤膝盖；特定技能 1 号不计永住',
+        exit: '中（适合明确 2–3 年攒钱或长期留日者，严防 6 万挂靠黑中介）',
+        ref: 'CASE-14'
+      }
+    ];
+    let selectedPaths = ['retry', 'social', 'ai_sme'];
+
+    function renderCompare() {
+      const pillsBox = document.getElementById('compare-pills');
+      pillsBox.innerHTML = PATH_LEDGERS.map(p => `
+        <button type="button" class="compare-pill ${selectedPaths.includes(p.id) ? 'selected' : ''}" data-pid="${p.id}">
+          ${selectedPaths.includes(p.id) ? '✓ ' : '+ '}${escapeHtml(p.name)}
+        </button>
+      `).join('');
+
+      pillsBox.querySelectorAll('.compare-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.pid;
+          if (selectedPaths.includes(id)) {
+            if (selectedPaths.length <= 2) return;
+            selectedPaths = selectedPaths.filter(x => x !== id);
+          } else {
+            if (selectedPaths.length >= 4) selectedPaths.shift();
+            selectedPaths.push(id);
+          }
+          renderCompare();
+        });
+      });
+
+      const items = selectedPaths.map(id => PATH_LEDGERS.find(p => p.id === id)).filter(Boolean);
+      const rows = [
+        ['前置资金与时间', it => it.upfront],
+        ['第 1 年真实现金流', it => it.cashflow],
+        ['核心隐性代价', it => it.cost],
+        ['可逆性与退路', it => it.exit],
+        ['参考档案编号', it => it.ref]
+      ];
+      document.getElementById('compare-table-wrap').innerHTML = `
+        <table class="md-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              ${items.map(it => `<th>${escapeHtml(it.name)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([label, fn]) => `
+              <tr>
+                <td><strong>${label}</strong></td>
+                ${items.map(it => `<td>${escapeHtml(fn(it))}</td>`).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+    renderCompare();
+
+    // 2B. 三大组出路地图卡片
+    const AI_BRIDGES = [
+      { title: '1. AI 时代 Junior 求职破局（绕过“3年经验”死循环）', cost: '代价：传统纯初级文字/代码学徒岗缩编 20%+，空喊“会用AI”已被淘汰', who: '遭遇校招/实习收紧的普通大学生、应届生与 0–2 年经验初级白领（参考 CASE-16）。', step: '抓 20 条目标 JD 做 AI 暴露度体检；48 小时做出 1 个真实业务交付 Demo 置顶简历；按「30% AI成长型 : 40% 二三线与实体企业 : 30% 现场一线跳板」分层投递。' },
+      { title: '2. 在读硕博 & 拟考研考博者的「不可替代性重构」', cost: '代价：纯案头/常规实证论文含金量加速贬值，教职缩水且 69.9% 青年学者动摇', who: '陷入 AI 自我怀疑/冒充者焦虑的在读硕博，以及犹豫要不要盲目读研读博的人（参考 CASE-17）。', step: '做课题「AI 3 个月能做好 vs 必须人在场/核验担责」双栏审计，切向湿实验/田野现场/评测验证/产业翻译；拟考博者先访谈 2 位目标组近两年毕业生再决定。' }
+    ];
+
     const DOMESTIC_BRIDGES = [
-      { title: '1. 社区工作者 / 体制周边编外岗', cost: '代价：无编制、薪资涨幅低、12345 琐碎加班多', who: '本地户籍、急需止损续社保、或 30+ 求稳兜底者（参考 CASE-01 / CASE-08）。', step: '去本市/区政府官网或民政局官网搜近两年「社区工作者招聘公告」，核对户籍要求与到手薪资，绝不为非编岗花数万元报面试班。' },
-      { title: '2. 公办技师学院「大学生技师班」', cost: '代价：需脱下学历面子、1–2年实操学习、车间/产线环境', who: '文科/基础白领薪资停滞、愿意学电气/数控/工业机器人等硬技术者（参考 CASE-06）。', step: '搜索「[所在省/市] 技师学院 大学生技师班」及人社局技能补贴目录，只认公办院校，避开 2–3 万元民办速成班。' },
-      { title: '3. 外贸 / 跨境供应链产业带一线', cost: '代价：初期低底薪+提成、可能倒时差/跑仓库、小微企业管理粗放', who: '有英语四六级/小语种或内容基础、愿意去义乌/深圳/宁波/广州/青岛/佛山打拼者（参考 CASE-09）。', step: '先拿工资进工贸一体企业做跟单/运营助理学 3–6 个月，绝不裸资创业、绝不先交几千元买「陪跑课」。' },
-      { title: '4. 实体制造业与新能源工厂（双轨分流）', cost: '代价：普工 12 小时两班倒损耗大；职能岗多在远郊园区且文科门槛收紧', who: '急缺现金流短期 6–8 个月回血（选大厂直招正式普工），或想转 SQE/PMC/供应链/海外项目 PM 者（参考 CASE-15）。', step: '绕开地铁口高返费地推中介，直接去头部新能源与装备制造企业官网或长三角/珠三角直招岗核查底薪、社保与宿舍条件。' },
-      { title: '5. 专业相关「一线苦活岗」跳板', cost: '代价：初期加班饱和、事务琐碎、底薪不高', who: '二战考研落榜、失去当年应届生身份的理工/医药/财会毕业生（参考 CASE-05）。', step: '立刻放弃死等校招，改投 CRC（临床试验协调员）、现场技术支持、代理记账内勤等对空窗期宽容的岗位，干半年拿硬项目经验。' },
-      { title: '6. 特岗教师 / 三支一扶「曲线入编」', cost: '代价：偏远乡镇 3 年服务期 + 转正后可能追加 5–6 年锁定期、财政差异', who: '能接受长期扎根基层或明确只做 3 年跳板拿定向资格者（参考 CASE-02）。', step: '报名前去人民网「领导留言板」搜「目标县名 + 特岗/工资/社保」，核实有无欠薪与追加服务期条款。' }
+      { title: '3. 社区工作者 / 体制周边编外岗', cost: '代价：无编制、薪资涨幅低、12345 琐碎加班多', who: '本地户籍、急需止损续社保、或 30+ 求稳兜底者（参考 CASE-01 / CASE-08）。', step: '去本市/区政府官网或民政局官网搜近两年「社区工作者招聘公告」，核对户籍要求与到手薪资，绝不为非编岗花数万元报面试班。' },
+      { title: '4. 公办技师学院「大学生技师班」', cost: '代价：需脱下学历面子、1–2 年实操学习、车间/产线环境', who: '文科/基础白领薪资停滞、愿意学电气/数控/工业机器人等硬技术者（参考 CASE-06）。', step: '搜索「[所在省/市] 技师学院 大学生技师班」及人社局技能补贴目录，只认公办院校，避开 2–3 万元民办速成班。' },
+      { title: '5. 外贸 / 跨境供应链产业带一线', cost: '代价：初期低底薪+提成、可能倒时差/跑仓库、小微企业管理粗放', who: '有英语四六级/小语种或内容基础、愿意去义乌/深圳/宁波/广州/青岛/佛山打拼者（参考 CASE-09）。', step: '先拿工资进工贸一体企业做跟单/运营助理学 3–6 个月，绝不裸资创业、绝不先交几千元买「陪跑课」。' },
+      { title: '6. 实体制造业与新能源工厂（双轨分流）', cost: '代价：普工 12 小时两班倒损耗大；职能岗多在远郊园区且文科门槛收紧', who: '急缺现金流短期 6–8 个月回血（选大厂直招正式普工），或想转 SQE/PMC/供应链/海外项目 PM 者（参考 CASE-15）。', step: '绕开地铁口高返费地推中介，直接去头部新能源与装备制造企业官网或长三角/珠三角直招岗核查底薪、社保与宿舍条件。' },
+      { title: '7. 专业相关「一线苦活岗」跳板', cost: '代价：初期加班饱和、事务琐碎、底薪不高', who: '二战考研落榜、失去当年应届生身份的理工/医药/财会毕业生（参考 CASE-05）。', step: '立刻放弃死等校招，改投 CRC（临床试验协调员）、现场技术支持、代理记账内勤等对空窗期宽容的岗位，干半年拿硬项目经验。' },
+      { title: '8. 特岗教师 / 三支一扶「曲线入编」', cost: '代价：偏远乡镇 3 年服务期 + 转正后可能追加 5–6 年锁定期、财政差异', who: '能接受长期扎根基层或明确只做 3 年跳板拿定向资格者（参考 CASE-02）。', step: '报名前去人民网「领导留言板」搜「目标县名 + 特岗/工资/社保」，核实有无欠薪与追加服务期条款。' },
+      { title: '9. 低空经济 / 无人机飞手考证（去滤镜警示）', cost: '代价：重庆等地飞手就业率跌至不足 40%，新手月薪 4,000–6,000 元，2–3 万包就业班频暴雷', who: '仅适合已有电力/测绘/农林/工程维修背景、把飞手执照当复合加分项的人（参考 CASE-19）。', step: '先拉 30 条本地飞手 JD 看附加门槛，查民航局 uom.caac.gov.cn 直签实体基地（中型超视距公允价 ≤1 万），拉黑一切第三方抽成代理与“包就业”合同。' }
     ];
 
     const GLOBAL_BRIDGES = [
-      { title: '7. 🌍 德国双元制（Ausbildung）与欧陆技能转型', cost: '代价：德语 B1–B2 需 1 年啃下、首年税前津贴需达 €1,048 门槛、中小城镇孤独感与一线体力实操', who: '预算有限、愿意用 1 年学语言 + 3 年一线护理/机电/酒店实操换欧盟职业资格证与 8 小时工作制者（参考 CASE-12）。', step: '零费用先查官方入口 Make it in Germany 与联邦劳动局岗位库 arbeitsagentur.de，试学 14 天免费德语后再决定，绝不轻信十几万保录中介。' },
-      { title: '8. 🌍 中企出海驻外与海外业务岗', cost: '代价：背井离乡、非洲/中东/东南亚生活与安全差异、2026 东南亚工签门槛抬高、回国衔接风险', who: '目标清晰（攒第一桶金或拿一线出海履历）、有英语/小语种或海外销售/工程交付能力者（参考 CASE-13）。', step: '直接投递正规央国企、上市制造/新能源/消费电子企业的海外校招与社招岗，正规外派绝不向个人收中介费或押金，严禁旅游签入境务工。' },
-      { title: '9. 🌍 赴日正规工作（技人国 vs 特定技能 / 育成就劳）', cost: '代价：2026 严查技人国派遣且对人岗强制 N2、温泉酒店两头班伤膝盖、IT 派遣易遇待机断签', who: '本科对口且能冲 N2 走正社员（技人国），或愿意 2–3 年吃苦包吃住攒钱走特定技能 1 号者（参考 CASE-14）。', step: '核查日本入管局官方要求，用 Indeed Japan / Wantedly / Green 或日本持牌正规免费猎头摸底薪资，拉黑小红书「6 万挂靠免上班」黑中介。' }
+      { title: '10. 🌍 德国双元制（Ausbildung）与欧陆技能转型', cost: '代价：德语 B1–B2 需 1 年啃下、首年税前津贴需达 €1,048 门槛、中小城镇孤独感与体力实操', who: '预算有限、愿意用 1 年学语言 + 3 年一线护理/机电/酒店实操换欧盟职业资格证与 8 小时工作制者（参考 CASE-12）。', step: '零费用先查官方入口 Make it in Germany 与联邦劳动局岗位库 arbeitsagentur.de，试学 14 天免费德语后再决定，绝不轻信十几万保录中介。' },
+      { title: '11. 🌍 中企出海驻外与海外业务岗', cost: '代价：背井离乡、非洲/中东/东南亚生活差异、2026 东南亚工签门槛抬高、回国衔接风险', who: '目标清晰（攒第一桶金或拿一线出海履历）、有英语/小语种或海外销售/工程交付能力者（参考 CASE-13）。', step: '直接投递正规央国企、上市制造/新能源/消费电子企业的海外校招与社招岗，正规外派绝不向个人收中介费或押金，严禁旅游签入境务工。' },
+      { title: '12. 🌍 赴日正规工作（技人国 vs 特定技能 / 育成就劳）', cost: '代价：2026 严查技人国派遣且对人岗强制 N2、温泉酒店两头班伤膝盖、IT 派遣易遇待机断签', who: '本科对口且能冲 N2 走正社员（技人国），或愿意 2–3 年吃苦包吃住攒钱走特定技能 1 号者（参考 CASE-14）。', step: '核查日本入管局官方要求，用 Indeed Japan / Wantedly / Green 或日本持牌正规免费猎头摸底薪资，拉黑小红书「6 万挂靠免上班」黑中介。' },
+      { title: '13. 🌍 欧陆低学费公立硕士（德国 / 法国 / 意大利）', cost: '代价：巴符/TUM/法国非欧盟收费抬高、名义 2 年常延毕至 3 年、2026 留欧求职极卷（103 投 1 Offer）', who: '预算 15–35 万、本科专业高度匹配、能啃下小语种并坚持读书期疯狂找学生工者（参考 CASE-18）。', step: '零费用直查 daad.de / campusfrance.org / universitaly.it 核对学分匹配与 3 年预算，先查 30 条当地 JD 语言要求，拒绝 3–6 万元“保录”中介。' }
     ];
 
     function renderBridgeCards(list, targetId) {
@@ -590,10 +846,11 @@
         </div>
       `).join('');
     }
+    renderBridgeCards(AI_BRIDGES, 'bridge-ai');
     renderBridgeCards(DOMESTIC_BRIDGES, 'bridge-domestic');
     renderBridgeCards(GLOBAL_BRIDGES, 'bridge-global');
 
-    // 3. 空窗期话术生成器
+    // 3A. 空窗期话术生成器
     document.getElementById('gen-script').addEventListener('click', () => {
       const len = document.getElementById('gap-len').value;
       const exam = document.getElementById('gap-exam').value;
@@ -603,6 +860,24 @@
       out.style.display = 'block';
       out.textContent = `【推荐面试应答（约 45 秒，坦诚、不卑不亢、立刻拉回岗位价值）】\n\n“毕业后我确实花了${len}全职备考${exam}，这段经历让我很清楚地评估了自己的竞争边界。最终没有继续消耗，而是决定及时止损、回到市场里长期发展，所以现在找工作非常务实，不会一边干活一边想着辞职再考。\n\n这段时间我也保持了高强度自律，在${skill}方面积累了扎实习惯。看贵司的「${target}」岗位非常看重执行力和细致度，我已经提前梳理了岗位核心要求，希望能从基层实操做起，尽快上手创造稳定产出。”`;
     });
+
+    // 3B. 交钱前 5 步防坑自查清单交互逻辑
+    const scamCbs = document.querySelectorAll('.scam-cb');
+    const scamStatus = document.getElementById('scam-status');
+    function updateScamStatus() {
+      const done = Array.from(scamCbs).filter(c => c.checked).length;
+      if (done === 5) {
+        scamStatus.className = 'status-banner status-ok';
+        scamStatus.textContent = '已完成 5 / 5 项官方核验 —— 你已排除了 90% 以上的常见割韭菜陷阱，但仍请保留所有付款凭证与聊天记录。';
+      } else if (done >= 3) {
+        scamStatus.className = 'status-banner status-warn';
+        scamStatus.textContent = `当前已完成 ${done} / 5 项核验 —— 还差 ${5 - done} 项关键核查未完成，建议补齐后再决定是否签约或转账。`;
+      } else {
+        scamStatus.className = 'status-banner status-danger';
+        scamStatus.textContent = `当前已完成 ${done} / 5 项官方核验 —— 请先暂停付款或签约，逐项核查后再做决定。`;
+      }
+    }
+    scamCbs.forEach(cb => cb.addEventListener('change', updateScamStatus));
   </script>
 </body>
 </html>
